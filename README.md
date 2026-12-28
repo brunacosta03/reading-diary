@@ -33,4 +33,4 @@ Data is stored in the browser you use, not in this repository.
 Use "Back up data" and "Restore backup" to move it between browsers or devices.
 Do not commit backup files or your Goodreads CSV (both are in `.gitignore`).
 
-Book covers are loaded from Open Library using each book's ISBN.
+Book covers come from Open Library, searched by ISBN and then by title and author. The first visit fills them in at about one per second; after that they are remembered in the browser.

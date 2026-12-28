@@ -1,6 +1,6 @@
 // Book covers, charts and rings
 const hue=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%997;return `var(--c${h%5+1})`};
-const spine=(b,full)=>`<span class="cover" style="background:${hue(b.title)}" aria-hidden="true"><b>${esc(full?b.title:b.title[0])}</b>${!window.claude&&/^[0-9X]{10,13}$/.test(b.isbn||"")?`<img loading="lazy" alt="" src="https://covers.openlibrary.org/b/isbn/${b.isbn}-M.jpg?default=false" onerror="this.remove()">`:""}</span>`;
+const spine=(b,full)=>`<span class="cover" data-cover="${esc(b.id)}" style="background:${hue(b.title)}" aria-hidden="true"><b>${esc(full?b.title:b.title[0])}</b>${coverFor(b)}</span>`;
 function bars(data,line,label,color="var(--acc)"){const W=640,H=170,max=Math.max(1,line||0,...data.map(d=>d.v)),w=W/data.length,y=v=>145-v/max*125;
  const every=Math.ceil(data.length/10);
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}"><text x="0" y="12">max ${fmt(max)}</text>`+data.map((d,i)=>`<g data-tip="${esc(d.t)}: ${fmt(d.v)}"><rect x="${i*w}" y="0" width="${w}" height="145" fill="transparent"/><rect class="b" x="${i*w+2}" y="${y(d.v)}" width="${Math.min(w-4,44)}" height="${145-y(d.v)}" rx="3" fill="${color}"/>${i%every==0?`<text x="${i*w+2}" y="162">${esc(d.l)}</text>`:""}</g>`).join("")+
