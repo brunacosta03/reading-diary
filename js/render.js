@@ -6,7 +6,7 @@ function render(){
  let week=0;const dow=new Date().getDay();for(let j=0;j<=dow;j++)week+=day[iso(ago(j))]||0;
  const timed=S.filter(s=>s.minutes>0), mins=timed.reduce((a,s)=>a+s.minutes,0), pph=mins?timed.reduce((a,s)=>a+s.pages,0)/mins*60:0;
  const today=day[iso(ago(0))]||0;
- $("tiles").innerHTML=tile(total(String(new Date().getFullYear())),"books read this year")+tile(streak,streak==1?"day streak":"day streak")+tile(fmt(week),"pages this week")+tile(pph?fmt(pph):"0","pages per hour");
+ $("tiles").innerHTML=tile(total(String(new Date().getFullYear())),"books read this year")+tile(streak,streak==1?"day streak":"day streak")+tile(fmt(Math.max(0,week+fixOf("week","pages"))),"pages this week")+tile(pph?fmt(pph):"0","pages per hour");
  if(document.activeElement!=$("goal"))$("goal").value=goal;
  $("ch").innerHTML=challengeCard(String(new Date().getFullYear()));
  drawGoals();
