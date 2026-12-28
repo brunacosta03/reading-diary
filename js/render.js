@@ -12,9 +12,7 @@ function render(){
  drawGoals();
  const last=[...Array(range)].map((_,k)=>{const d=ago(range-1-k);return{t:d.toLocaleDateString("en-GB"),l:d.getDate()+"/"+(d.getMonth()+1),v:day[iso(d)]||0}});
  $("daily").innerHTML=bars(last,goal,"Pages per day");
- const start=52*7+dow;let cells="";for(let k=0;k<=start;k++){const d=ago(start-k),v=day[iso(d)]||0,l=!v?0:v<goal/2?1:v<goal?2:v<goal*2?3:4;cells+=`<rect x="${Math.floor(k/7)*13.5}" y="${k%7*13.5+14}" width="11" height="11" rx="2" fill="var(--h${l})" data-day="${iso(d)}" data-tip="${d.toLocaleDateString("en-GB")}: ${v} pages"/>`;if(d.getDate()==1&&k<start-14)cells+=`<text x="${Math.floor(k/7)*13.5}" y="9">${d.toLocaleDateString("en-GB",{month:"short"})}</text>`}
- $("heat").innerHTML=`<svg viewBox="0 0 720 110" role="img" aria-label="Reading heatmap for the last year">${cells}</svg>`;$("heat").scrollLeft=999;
- const half=Math.ceil(goal/2);$("legend").innerHTML=["No reading",`1 to ${Math.max(1,half-1)} pages`,`${half} to ${Math.max(half,goal-1)} pages`,`Goal reached (${goal}+)`,`Double goal (${goal*2}+)`].map((t,i)=>`<span><i style="background:var(--h${i})"></i>${t}</span>`).join("");
+ drawCalendar();
  S.sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
  $("ring").innerHTML=`<div class="ringrow">${ring(today/goal,"Daily goal progress")}<div><div class="n">${today}</div><div class="s">of ${goal} pages today${today>=goal?". Goal reached":""}</div></div></div><div class="week">${[0,1,2,3,4,5,6].map(k=>{const v=k<=dow?day[iso(ago(dow-k))]:0;return `<span><i class="${v?"on":""} ${k==dow?"now2":""}"></i>${"SMTWTFS"[k]}</span>`}).join("")}</div>`;
  const reading=B.filter(b=>b.shelf=="currently-reading"),lastAt=b=>Math.max(0,...S.filter(s=>s.book==b.id).map(s=>s.at));reading.sort((a,b)=>lastAt(b)-lastAt(a));const cur=reading[0];

@@ -13,7 +13,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-open],[dat
  if(d.unread!==undefined){patch({rereads:books[openId].rereads.filter((_,i)=>i!=+d.unread)});return}
  if(d.open){openId=d.open;drawBook();$("dlg").showModal()}
  else if("close" in d)$("dlg").close();
- else if(d.day){const L=Object.values(sessions).filter(s=>s.date==d.day);$("dayinfo").textContent=new Date(d.day+"T12:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+": "+(L.map(s=>`${s.title} (${s.pages} pages)`).join(", ")||"no reading logged")}
+ else if(d.day){const L=Object.values(sessions).filter(s=>s.date==d.day).map(s=>`${s.title} (${s.pages} pages)`),F=(finishedByDay()[d.day]||[]).map(t=>"finished "+t);$("dayinfo").textContent=new Date(d.day+"T12:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+": "+([...L,...F].join(", ")||"no reading logged")}
  else if(d.quick!==undefined){const b=books[d.id];if(!b)return;if($("dlg").open)$("dlg").close();document.querySelector('[data-tab=today]').click();
   $("fbook").value=b.id;const from=b.shelf=="read"?0:num(b.current);$("ffrom").value=from;$("fto").value=+d.quick?Math.min(from+ +d.quick,b.pages||1e9):"";$("fto").focus();$("log").scrollIntoView({behavior:"smooth",block:"center"});$("msg").textContent="Check the pages and save."}});
 // live preview while dragging, saved on release

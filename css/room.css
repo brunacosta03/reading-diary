@@ -61,3 +61,8 @@ dialog h3{font:italic 600 22px "Fraunces",serif}
 .tagbox{margin-top:14px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
 .chips button{border-radius:99px;padding:4px 12px;font-size:14px}.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
 .chips input{width:130px;border-radius:99px;padding:4px 12px;font-size:14px}
+/* reading calendar */
+.calhead{display:flex;justify-content:space-between;align-items:flex-start;max-width:520px;margin:0 auto 14px}.calhead .n{color:var(--acc);font-size:44px}.calhead select{width:auto}
+svg.cal{max-width:520px;margin:0 auto}
+.cal .c-best{fill:var(--acc)}.cal .c-read{fill:var(--h2)}.cal .c-fin{fill:var(--blue)}.cal .c-none{fill:var(--h0)}.cal .c-next{fill:var(--h0);opacity:.45}
+.legend i.c-best{background:var(--acc)}.legend i.c-read{background:var(--h2)}.legend i.c-fin{background:var(--blue)}.legend i.c-none{background:var(--h0)}
