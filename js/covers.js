@@ -3,7 +3,14 @@
 const coverUrls=ls.get("covers2")||{},coverSeen=new Set();
 const coverImg=u=>`<img loading="lazy" alt="" src="${esc(u)}" onerror="this.remove()">`;
 const plain=t=>String(t).toLowerCase().normalize("NFD").replace(/\(.*?\)|:.*$/g,"").replace(/[^a-z0-9]/g,"");
+// books still being looked up, shown above the shelf
+const coverPending=new Set(),coverTries={};
+function coverStatus(){
+  const el=$("coverstat"),n=coverPending.size;if(!el)return;
+  el.hidden=!n;el.textContent=`Looking for covers: ${n} to go. Keep this page open.`;
+}
 function saveCover(b,url){
+  coverPending.delete(b.id);coverStatus();
   coverUrls[b.id]=url;ls.set("covers2",coverUrls);
   if(url)document.querySelectorAll("[data-cover]").forEach(el=>{if(el.dataset.cover===b.id&&!el.querySelector("img"))el.insertAdjacentHTML("beforeend",coverImg(url))});
 }
@@ -15,8 +22,14 @@ function queue(pause,job){
     const b=list.splice(Math.max(0,i),1)[0];
     if(!b){busy=false;return}
     busy=true;
-    try{await job(b)}catch{/* offline or over the limit: try again on the next visit */}
-    setTimeout(next,pause);
+    let wait=pause;
+    try{await job(b)}
+    catch{
+      // offline or over the limit: slow down and try this book again, a few times
+      wait=60000;
+      if((coverTries[b.id]=(coverTries[b.id]||0)+1)<4)list.push(b);else{coverPending.delete(b.id);coverStatus()}
+    }
+    setTimeout(next,wait);
   };
   return b=>{list.push(b);if(!busy)next()};
 }
@@ -36,12 +49,28 @@ const fromOpenLibrary=queue(3200,b=>new Promise(done=>{
   img.src=url;
 }));
 function coverFor(b){
+  if(b.cover)return coverImg(b.cover);
   if(window.claude)return "";
   if(coverUrls[b.id])return coverImg(coverUrls[b.id]);
   if(coverUrls[b.id]===undefined&&!coverSeen.has(b.id)){
-    coverSeen.add(b.id);
+    coverSeen.add(b.id);coverPending.add(b.id);setTimeout(coverStatus,0);
     // wait until the page has drawn so this year's books can go first
     setTimeout(()=>(/^[0-9X]{10,13}$/.test(b.isbn||"")?fromOpenLibrary:fromApple)(b),0);
   }
   return "";
 }
+
+// your own cover: an image file (shrunk and kept with the book) or a link
+const coverPicker=b=>`<details class="coverpick"><summary>${b.cover?"Change the cover":"Add your own cover"}</summary><label>Image file<input type="file" accept="image/*" data-coverfile></label><label>Or paste an image link<input type="url" data-coverurl placeholder="https://..."></label>${b.cover?"<button type=\"button\" data-coverclear>Remove my cover</button>":""}<div class="s" id="cmsg" role="status"></div></details>`;
+async function shrink(file){
+  const img=await createImageBitmap(file),c=document.createElement("canvas");
+  c.width=Math.min(240,img.width);c.height=Math.round(img.height*c.width/img.width);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",.8);
+}
+document.addEventListener("change",async e=>{
+  const d=e.target.dataset||{};
+  if("coverfile" in d&&e.target.files[0]){try{patch({cover:await shrink(e.target.files[0])})}catch{$("cmsg").textContent="That file could not be read as an image."}}
+  else if("coverurl" in d&&e.target.value){/^https:\/\//.test(e.target.value)?patch({cover:e.target.value}):$("cmsg").textContent="The link must start with https://"}
+});
+document.addEventListener("click",e=>{if("coverclear" in (e.target.dataset||{}))patch({cover:""})});

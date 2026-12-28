@@ -5,6 +5,7 @@ function drawBook(){const b=books[openId];if(!b){$("dlg").close();return}
  <div class="form" style="margin-top:16px"><label class="wide">Shelf<select data-move="${esc(b.id)}">${[["currently-reading","Reading"],["to-read","To read"],["read","Read"]].map(o=>`<option value="${o[0]}"${o[0]==b.shelf?" selected":""}>${o[1]}</option>`).join("")}</select></label><label class="wide">Total pages<input data-pages type="number" min="1" value="${num(b.pages)||""}"></label>${b.shelf=="currently-reading"?`<label class="wide">Current page<input data-current type="number" min="0" value="${num(b.current)||""}"></label>`:""}</div>
  <div class="form dates"><label class="wide">Started<input type="date" data-started value="${esc(b.started||"")}"></label><label class="wide">Finished<input type="date" data-finished value="${esc(b.dateRead||"")}"></label></div><div class="s" id="dmsg" role="status"></div>
  ${tagPicker(b)}
+ ${coverPicker(b)}
  <p class="s">${S.length} ${S.length==1?"session":"sessions"}, ${fmt(S.reduce((a,s)=>a+s.pages,0))} pages, ${fmt(S.reduce((a,s)=>a+(s.minutes||0),0))} minutes logged${perHour(S.filter(s=>s.minutes>0&&s.pages>0))?`. Your pace on this book: ${fmt(perHour(S.filter(s=>s.minutes>0&&s.pages>0)))} pages/h`:""}</p>
  <label style="margin-top:8px">Read it again? Add the month<input type="month" data-reread></label>
  <div class="quick">${(b.rereads||[]).map((w,i)=>`<button data-unread="${i}">Reread ${esc(w)} ✕</button>`).join("")}</div>

@@ -4,7 +4,7 @@ $("csv").onchange=async e=>{const file=e.target.files[0];if(!file||!can("imsg"))
  const [head,...rows]=parseCSV((await file.text()).replace(/^\uFEFF/,""));const c=n=>head.indexOf(n);
  if(c("Title")<0||c("Exclusive Shelf")<0){$("imsg").textContent="This file does not look like a Goodreads export.";return}
  const list=rows.filter(r=>r[c("Title")]).map(r=>{const g=n=>r[c(n)]||"",id="gr"+(g("Book Id").replace(/\D/g,"")||uid()),old=books[id],sh=g("Exclusive Shelf");
-  const nb={id,title:g("Title"),author:g("Author"),pages:num(g("Number of Pages"))||old?.pages||0,rating:rat(g("My Rating")),shelf:["read","to-read","currently-reading"].includes(sh)?sh:"to-read",isbn:(g("ISBN13")||g("ISBN")).replace(/[^0-9X]/g,""),dateRead:g("Date Read").replaceAll("/","-"),current:old?.current||0};if(old?.rereads)nb.rereads=old.rereads;if(old?.started)nb.started=old.started;nb.dateRead=nb.dateRead||old?.dateRead||"";
+  const nb={id,title:g("Title"),author:g("Author"),pages:num(g("Number of Pages"))||old?.pages||0,rating:rat(g("My Rating")),shelf:["read","to-read","currently-reading"].includes(sh)?sh:"to-read",isbn:(g("ISBN13")||g("ISBN")).replace(/[^0-9X]/g,""),dateRead:g("Date Read").replaceAll("/","-"),current:old?.current||0};if(old?.rereads)nb.rereads=old.rereads;if(old?.started)nb.started=old.started;if(old?.cover)nb.cover=old.cover;nb.dateRead=nb.dateRead||old?.dateRead||"";
   const tags=[...new Set([...(old?.tags||[]),...csvTags(g("Bookshelves"))])];if(tags.length)nb.tags=tags;
   if(old&&Object.values(sessions).some(s=>s.book==id)){nb.shelf=old.shelf;nb.dateRead=old.dateRead||nb.dateRead}return nb})
   .filter(b=>JSON.stringify(b)!=JSON.stringify(books[b.id]));

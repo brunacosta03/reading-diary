@@ -86,3 +86,4 @@ svg.cal{width:100%}
 .vol.gap{border-style:dashed;color:var(--mute);opacity:.7}
 .mid{text-align:center}
 .fold summary{cursor:pointer;font:italic 600 20px "Fraunces",serif}.fold[open] summary{margin-bottom:12px}
+.coverpick{margin-top:12px}.coverpick summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:14px}.coverpick label{margin-top:8px}.coverpick button{margin-top:8px}
