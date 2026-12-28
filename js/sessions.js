@@ -10,7 +10,8 @@ $("log").onsubmit=async e=>{e.preventDefault();if(!can("msg"))return;const b=boo
  $("save").disabled=true;
  try{const date=$("fdate").value;await store.put("sessions",uid(),{book:b.id,title:b.title,date,from,to,pages:to-from,minutes:num($("fmin").value),note:$("fnote").value.trim(),at:Date.now()});
   const done=b.pages&&to>=b.pages;await store.put("books",b.id,{...b,current:to,...(!b.started&&b.shelf!="read"?{started:date}:{}),shelf:done?"read":"currently-reading",dateRead:done?date:b.dateRead||""});
-  $("msg").textContent=done?"Book finished!":`Saved: ${to-from} pages.`;for(const i of ["fmin","fto","fnote"])$(i).value="";$("ffrom").value=to;render()}
+  $("msg").textContent=done?"Book finished!":`Saved: ${to-from} pages.`;for(const i of ["fmin","fto","fnote"])$(i).value="";$("ffrom").value=to;render()
+  if(done&&b.shelf!="read"){openId=b.id;drawBook();$("dlg").showModal();$("dmsg").textContent="Book finished! How many stars?"}}
  catch(x){oops("msg",x)}$("save").disabled=false};
 let t0=ls.get("t0");
 const tick=()=>{if(t0){const s=Math.floor((Date.now()-t0)/1000);$("timer").textContent=`Stop (${Math.floor(s/60)}:${String(s%60).padStart(2,"0")})`}};

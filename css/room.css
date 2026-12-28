@@ -67,3 +67,4 @@ svg.cal{max-width:520px;margin:0 auto}
 .cal .c-best{fill:var(--acc)}.cal .c-read{fill:var(--h2)}.cal .c-fin{fill:var(--blue)}.cal .c-none{fill:var(--h0)}.cal .c-next{fill:var(--h0);opacity:.45}
 .legend i.c-best{background:var(--acc)}.legend i.c-read{background:var(--h2)}.legend i.c-fin{background:var(--blue)}.legend i.c-none{background:var(--h0)}
 .form.dates{margin-top:12px}
+.rate .sr{cursor:pointer}

@@ -22,6 +22,8 @@ document.addEventListener("change",e=>{const d=e.target.dataset||{},v=e.target.v
  const from="started" in d?v:b.started,to="finished" in d?v:b.dateRead;
  if(from&&to&&from>to){$("dmsg").textContent="The start date must not be after the finish date.";return}
  patch("started" in d?{started:v}:{dateRead:v,shelf:v?"read":b.shelf})});
+// tap the stars to rate, in quarter steps
+document.addEventListener("click",e=>{const s=e.target.closest(".rate .sr");if(!s)return;const r=s.getBoundingClientRect();patch({rating:rat(Math.max(1,Math.ceil((e.clientX-r.left)/r.width*20))/4)})});
 // live preview while dragging, saved on release
 document.addEventListener("input",e=>{if(!("rate" in (e.target.dataset||{})))return;const box=e.target.parentElement;box.querySelector(".sr").style.setProperty("--r",e.target.value);box.querySelector("b").textContent=+e.target.value||"Not rated"});
 document.addEventListener("change",e=>{if("rate" in (e.target.dataset||{}))patch({rating:rat(e.target.value)});
