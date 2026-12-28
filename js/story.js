@@ -9,7 +9,7 @@ const hero=(r,label)=>`<div class="bigbook">${art(r)}<em>${label}</em></div><p><
 function playStory(){
  const y=$("ryear").value||String(new Date().getFullYear()),L=reads(y).sort((a,b)=>a.when.localeCompare(b.when));
  if(!L.length){banner("Finish a book in "+y+" to unlock your story.");return}
- const sized=L.filter(r=>r.pages>0).sort((a,b)=>a.pages-b.pages),pages=sized.reduce((a,r)=>a+r.pages,0),au={};L.forEach(r=>(au[r.author]=au[r.author]||[]).push(r));
+ const sized=L.filter(r=>r.pages>0).sort((a,b)=>a.pages-b.pages),pages=Math.max(0,sized.reduce((a,r)=>a+r.pages,0)+pagesFix(y)),au={};L.forEach(r=>(au[r.author]=au[r.author]||[]).push(r));
  const [name,fav]=Object.entries(au).sort((a,b)=>b[1].length-a[1].length)[0];
  const months=[...Array(12)].map((_,k)=>L.filter(r=>+r.when.slice(5,7)==k+1)),bm=months.reduce((a,m,i)=>m.length>months[a].length?i:a,0),max=months[bm].length||1;
  const again=L.filter(r=>r.again),big=sized[sized.length-1],small=sized[0],best=once([...L].sort((a,b)=>(b.id==challenge.yearFav?.[y])-(a.id==challenge.yearFav?.[y])||isFav(b)-isFav(a)||rat(b.rating)-rat(a.rating)));

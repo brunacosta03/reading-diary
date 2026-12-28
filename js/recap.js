@@ -13,7 +13,7 @@ function recap(S,B){
  $("rch").innerHTML=challengeCard(y);
  if(document.activeElement!=$("cgoal"))$("cgoal").value=challenge[y]?.target||"";
  if(document.activeElement!=$("ccount"))$("ccount").value=total_;
- $("rbig").innerHTML=`<div class="n">${total_}</div><div>${total_==1?"book":"books"} finished in ${y}. ${total_>done.length?`Details below cover the ${done.length} in your import: `:""}${fmt(total)} pages${noPages?` (${noPages} without a page count)`:""}</div>`;
+ $("rbig").innerHTML=`<div class="n">${total_}</div><div>${total_==1?"book":"books"} finished in ${y}. ${total_>done.length?`Details below cover the ${done.length} in your import: `:""}${fmt(Math.max(0,total+pagesFix(y)))} pages${noPages?` (${noPages} without a page count)`:""}</div>`;
  $("rtiles").innerHTML=tile(sized.length?fmt(total/sized.length):"0","average book length")+tile(done.filter(b=>b.pages>=500).length,"books over 500 pages")+tile(done.filter(b=>b.rating==5).length,"five star reads")+tile(rated.length?(rated.reduce((a,b)=>a+b.rating,0)/rated.length).toFixed(1):"0","average rating");
  const M=[...Array(12)].map((_,k)=>({t:monthName(k),list:done.filter(r=>+r.when.slice(5,7)==k+1)}));M.forEach(m=>m.v=m.list.length);
  $("rmonths").innerHTML=M.map(m=>`<div class="mrow"><span class="s">${m.t}</span><div class="strip">${m.list.map(r=>`<button class="book" data-open="${esc(r.id)}" data-tip="${esc(r.title)}${r.again?" (reread)":""}" aria-label="${esc(r.title)}">${spine(r)}</button>`).join("")}</div><b>${m.v}</b></div>`).join("");

@@ -72,7 +72,7 @@ function flairRecap(){
     +feature("The doorstopper",big,big&&`${fmt(big.pages)} pages`)+feature("The quick one",small,small&&`${fmt(small.pages)} pages`)
     +feature("Opened the year",first,first&&dayLabel(first.when,false))+feature("Latest finish",last,last&&dayLabel(last.when,false))
     +(top&&top[1]>1?plate("Author of the year",top[0],`${top[1]} books`,2):"")+(busy?plate("Busiest month",monthName(+busy[0]),`${busy[1]} finished`,3):"")
-    +(big?plate("All your pages, stacked",`${(sized.reduce((n,b)=>n+b.pages,0)/2*0.1/1000).toFixed(2)} m tall`,"at about 0.1 mm a sheet",4):"");
+    +(big?plate("All your pages, stacked",`${(Math.max(0,sized.reduce((n,b)=>n+b.pages,0)+pagesFix(y))/2*0.1/1000).toFixed(2)} m tall`,"at about 0.1 mm a sheet",4):"");
 }
 function flairSessions(S){
   const y=$("syear").value,Y=S.filter(s=>s.date.startsWith(y)),day={},by={};

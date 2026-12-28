@@ -17,6 +17,8 @@ const stack=(p,color)=>{const n=Math.round(Math.min(1,p)*8);return `<svg viewBox
 // your own corrections (to match Fable, say) are kept as a difference, so new reading still adds to them
 const periodKey=p=>p=="year"?String(new Date().getFullYear()):p=="month"?iso(new Date()).slice(0,7):iso(ago(new Date().getDay()));
 const fixOf=(p,k)=>challenge.fix?.[periodKey(p)]?.[k]||0;
+// a corrected yearly page count also shows in the recaps, the story and the charts
+const pagesFix=y=>challenge.fix?.[y]?.pages||0;
 let goalCounts={};
 function drawGoals(){
  if($("goals").contains(document.activeElement))return;

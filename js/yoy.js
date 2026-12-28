@@ -5,7 +5,9 @@ function drawYears(){
   const years=[...new Set(reads().map(r=>(r.when||"").slice(0,4)).filter(Boolean).concat(cur))].sort().reverse().slice(0,3);
   const series=years.map(y=>{
     let total=0;const L=reads(y),last=y==cur?now.getMonth():11;
-    return {y,v:[...Array(last+1)].map((_,m)=>total+=L.filter(r=>+r.when.slice(5,7)==m+1).reduce((a,r)=>a+(yoyMode=="books"?1:r.pages||0),0))};
+    const v=[...Array(last+1)].map((_,m)=>total+=L.filter(r=>+r.when.slice(5,7)==m+1).reduce((a,r)=>a+(yoyMode=="books"?1:r.pages||0),0));
+    v[last]=Math.max(0,v[last]+(yoyMode=="books"?num(challenge[y]?.extra):pagesFix(y)));
+    return {y,v};
   });
   const W=innerWidth<640?340:960,H=220,max=Math.max(1,...series.flatMap(s=>s.v)),x=m=>8+m*(W-16)/11,Y=v=>190-v/max*170;
   const colors=["var(--acc)","var(--blue)","var(--brass)"];
