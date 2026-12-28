@@ -24,14 +24,14 @@ function render(){
  if(document.activeElement!=sel){sel.innerHTML='<option value="">Choose a book</option>'+B.slice().sort((a,b)=>rank[a.shelf]-rank[b.shelf]||a.title.localeCompare(b.title)).map(b=>`<option value="${esc(b.id)}">${b.shelf=="currently-reading"?"Reading: ":""}${esc(b.title)}</option>`).join("");sel.value=books[keep]?keep:""}
  const q=$("q").value.toLowerCase(),sh=$("shelf").value;
  const F=B.filter(b=>(!sh||b.shelf==sh)&&(b.title+" "+b.author).toLowerCase().includes(q)).sort((a,b)=>rank[a.shelf]-rank[b.shelf]||(b.dateRead||"").localeCompare(a.dateRead||""));
- $("list").innerHTML=F.slice(0,60).map(b=>`<button class="book" data-open="${esc(b.id)}">${spine(b,1)}<span class="t">${esc(b.title)}</span><span class="s">${b.shelf=="currently-reading"?(b.pages?Math.round(num(b.current)/b.pages*100)+"% read":"Reading"):b.shelf=="read"?(b.rating?"★".repeat(num(b.rating)):"Read"):"To read"}</span></button>`).join("")+(F.length>60?`<p class="s full">Showing 60 of ${F.length}. Search to find the rest.</p>`:"")||'<p class="s full">No books here.</p>';
+ $("list").innerHTML=F.slice(0,60).map(b=>`<button class="book" data-open="${esc(b.id)}">${spine(b,1)}<span class="t">${esc(b.title)}</span><span class="s">${b.shelf=="currently-reading"?(b.pages?Math.round(num(b.current)/b.pages*100)+"% read":"Reading"):b.shelf=="read"?(b.rating?stars(b.rating)+(b.rating%1?" "+b.rating:""):"Read"):"To read"}</span></button>`).join("")+(F.length>60?`<p class="s full">Showing 60 of ${F.length}. Search to find the rest.</p>`:"")||'<p class="s full">No books here.</p>';
  const read=B.filter(b=>b.shelf=="read"), yr=String(new Date().getFullYear()), rated=read.filter(b=>b.rating);
- $("stiles").innerHTML=tile(read.length,"books read")+tile(total(yr),"read in "+yr)+tile(fmt(read.reduce((a,b)=>a+(b.pages||0),0)),"pages in books read")+tile(rated.length?(rated.reduce((a,b)=>a+b.rating,0)/rated.length).toFixed(1):"0","average rating");
+ $("stiles").innerHTML=tile(read.length,"books read")+tile(total(yr),"read in "+yr)+tile(fmt(read.reduce((a,b)=>a+(b.pages||0),0)),"pages in books read")+tile(rated.length?(rated.reduce((a,b)=>a+b.rating,0)/rated.length).toFixed(2):"0","average rating");
  const M=[...Array(12)].map((_,k)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-11+k);const key=iso(d).slice(0,7),l=d.toLocaleDateString("en-GB",{month:"short"});return{t:l+" "+d.getFullYear(),l,v:S.filter(s=>s.date.startsWith(key)).reduce((a,s)=>a+s.pages,0)}});
  $("months").innerHTML=bars(M,0,"Pages per month","var(--blue)");
  const count=(f)=>{const o={};reads().forEach(b=>{const k=f(b);if(k)o[k]=(o[k]||0)+1});return o};
  $("years").innerHTML=hbars(Object.entries(count(b=>(b.dateRead||"").slice(0,4))).sort().reverse().slice(0,8));
- const R=count(b=>b.rating);$("ratings").innerHTML=hbars(rated.length?[5,4,3,2,1].map(n=>["★".repeat(n),R[n]||0]):[]);
+ const R=count(b=>b.rating);$("ratings").innerHTML=hbars(rated.length?[...new Set([5,4,3,2,1,...Object.keys(R).map(Number)])].sort((a,b)=>b-a).map(n=>[n,R[n]||0,stars(n)+(n%1?" "+n:"")]):[]);
  $("authors").innerHTML=hbars(Object.entries(count(b=>b.author)).sort((a,b)=>b[1]-a[1]).slice(0,8));
  recap(S,B);
  if(openId&&$("dlg").open)drawBook();

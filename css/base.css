@@ -47,7 +47,11 @@ svg .b{transition:opacity .15s}svg g:hover .b{opacity:.7}svg [data-day]{cursor:p
 .badge em{position:absolute;top:19px;left:-40px;width:150px;transform:rotate(-40deg);background:var(--ink);color:var(--bg);font:600 11px/20px var(--body);font-style:normal}
 .ch .bar{height:18px;border-radius:9px;margin:12px 0 4px}.ch .mid{text-align:center}
 #rch button[data-challenge]{display:none}
-.chform{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.chform label{width:180px}
+.chline{margin:16px 0 0;text-align:center;color:var(--mute);line-height:2}
+.chline input{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;border-bottom:2px dashed var(--line);border-radius:0;padding:0 2px;width:4ch;min-width:0;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.chline input::-webkit-inner-spin-button,.chline input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+@supports (field-sizing:content){.chline input{field-sizing:content;width:auto;min-width:3ch}}
+.chline input:hover,.chline input:focus{border-bottom-color:var(--acc)}
 @media(max-width:560px){.ch{grid-template-columns:90px minmax(0,1fr);gap:14px}}
 .goals{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.goal{background:var(--bg);border-radius:14px;padding:16px;text-align:center}
 .goal .n span{color:var(--mute);font-size:22px}.goal svg{width:120px;margin:0 auto 8px}.goal .ginl{font:inherit;color:inherit;background:none;border:0;border-bottom:2px dashed transparent;border-radius:0;padding:0;text-align:left;cursor:pointer;width:var(--w)}
@@ -60,7 +64,8 @@ svg .b{transition:opacity .15s}svg g:hover .b{opacity:.7}svg [data-day]{cursor:p
 .big{background:var(--acc);color:var(--on);border-color:var(--acc);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;padding:28px}.big .n{font-size:76px}.big select{width:auto;background:var(--card);color:var(--ink)}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:5px 10px;border-radius:8px;font-size:13px}
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);width:min(520px,calc(100% - 32px));padding:22px;max-height:85vh}dialog::backdrop{background:rgb(23 16 34/.55)}
-.stars button{border:0;background:none;padding:2px;font-size:24px;color:var(--acc)}
+.sr{--r:0;letter-spacing:1px;white-space:nowrap;background:linear-gradient(90deg,var(--acc) calc(var(--r)*20%),var(--line) 0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rate .sr{font-size:28px}.rate input{display:block;width:100%;max-width:220px;margin-top:4px;accent-color:var(--acc)}
 .banner{border:1px solid var(--vio);color:var(--vio);border-radius:12px;padding:9px 14px;margin-bottom:16px}
 [hidden]{display:none!important}
 @media(max-width:820px){.app{display:block}aside{position:static;height:auto;padding:14px 16px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}nav{flex-direction:row;overflow-x:auto}.side{margin:0;flex-direction:row;flex-wrap:wrap}main{padding:16px 16px 60px}.hero{display:block}}

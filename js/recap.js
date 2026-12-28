@@ -23,7 +23,7 @@ function recap(S,B){
  const big=sized[sized.length-1],small=sized[0];
  add("Longest book",big,big&&big.pages+" pages");add("Shortest book",small,small&&small.pages+" pages");
  add("First finish of the year",done[0]);add("Latest finish",done[done.length-1]);
- const fav=rated.slice().sort((a,b)=>b.rating-a.rating)[0];add("Top rated",fav,fav&&"★".repeat(num(fav.rating)));
+ const fav=rated.slice().sort((a,b)=>b.rating-a.rating)[0];add("Top rated",fav,fav&&rat(fav.rating)+" ★");
  const top=Object.entries(au).sort((a,b)=>b[1]-a[1])[0];if(top&&top[1]>1)H.push(text("Most read author",`${top[0]} (${top[1]} books)`));
  const bm=M.reduce((a,m)=>m.v>a.v?m:a,M[0]);if(bm.v)H.push(text("Month with most finishes",`${bm.t} (${bm.v})`));
  $("rhigh").innerHTML=H.join("")||'<p class="s">Nothing for this year yet.</p>';

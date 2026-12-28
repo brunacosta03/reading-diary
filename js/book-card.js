@@ -1,22 +1,24 @@
 // Book details dialog and tooltips
 function drawBook(){const b=books[openId];if(!b){$("dlg").close();return}
  const S=Object.values(sessions).filter(s=>s.book==openId).sort((a,b)=>b.date.localeCompare(a.date));
- $("dlg").innerHTML=`<div class="now">${spine(b,1)}<div><h3>${esc(b.title)}</h3><div class="s">${esc(b.author)}</div><div class="stars">${[1,2,3,4,5].map(n=>`<button data-rate="${n}" aria-label="${n} stars">${n<=b.rating?"★":"☆"}</button>`).join("")}</div></div></div>
+ $("dlg").innerHTML=`<div class="now">${spine(b,1)}<div><h3>${esc(b.title)}</h3><div class="s">${esc(b.author)}</div><div class="rate">${stars(b.rating)} <b>${b.rating?rat(b.rating):"Not rated"}</b><input type="range" data-rate min="0" max="5" step="0.25" value="${rat(b.rating)}" aria-label="Your rating, in quarter stars"></div></div></div>
  <div class="form" style="margin-top:16px"><label class="wide">Shelf<select data-move="${esc(b.id)}">${[["currently-reading","Reading"],["to-read","To read"],["read","Read"]].map(o=>`<option value="${o[0]}"${o[0]==b.shelf?" selected":""}>${o[1]}</option>`).join("")}</select></label><label class="wide">Total pages<input data-pages type="number" min="1" value="${num(b.pages)||""}"></label>${b.shelf=="currently-reading"?`<label class="wide">Current page<input data-current type="number" min="0" value="${num(b.current)||""}"></label>`:""}</div>
  <p class="s">${S.length} ${S.length==1?"session":"sessions"}, ${fmt(S.reduce((a,s)=>a+s.pages,0))} pages, ${fmt(S.reduce((a,s)=>a+(s.minutes||0),0))} minutes logged</p>
  <label style="margin-top:8px">Read it again? Add the month<input type="month" data-reread></label>
  <div class="quick">${(b.rereads||[]).map((w,i)=>`<button data-unread="${i}">Reread ${esc(w)} ✕</button>`).join("")}</div>
  <div class="quick"><button class="p" data-quick="0" data-id="${esc(b.id)}">Log a session</button><button data-close>Close</button></div>`}
 const patch=async p=>{const b=books[openId];if(!b||!ready)return;try{await store.put("books",b.id,{...b,...p});render()}catch(x){oops("msg",x)}};
-document.addEventListener("click",e=>{const t=e.target.closest("[data-open],[data-quick],[data-rate],[data-close],[data-day],[data-unread]");if(!t)return;const d=t.dataset;
+document.addEventListener("click",e=>{const t=e.target.closest("[data-open],[data-quick],[data-close],[data-day],[data-unread]");if(!t)return;const d=t.dataset;
  if(d.unread!==undefined){patch({rereads:books[openId].rereads.filter((_,i)=>i!=+d.unread)});return}
  if(d.open){openId=d.open;drawBook();$("dlg").showModal()}
- else if(d.rate)patch({rating:+d.rate});
  else if("close" in d)$("dlg").close();
  else if(d.day){const L=Object.values(sessions).filter(s=>s.date==d.day);$("dayinfo").textContent=new Date(d.day+"T12:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+": "+(L.map(s=>`${s.title} (${s.pages} pages)`).join(", ")||"no reading logged")}
  else if(d.quick!==undefined){const b=books[d.id];if(!b)return;if($("dlg").open)$("dlg").close();document.querySelector('[data-tab=today]').click();
   $("fbook").value=b.id;const from=b.shelf=="read"?0:num(b.current);$("ffrom").value=from;$("fto").value=+d.quick?Math.min(from+ +d.quick,b.pages||1e9):"";$("fto").focus();$("log").scrollIntoView({behavior:"smooth",block:"center"});$("msg").textContent="Check the pages and save."}});
-document.addEventListener("change",e=>{if("pages" in (e.target.dataset||{}))patch({pages:num(e.target.value)});
+// live preview while dragging, saved on release
+document.addEventListener("input",e=>{if(!("rate" in (e.target.dataset||{})))return;const box=e.target.parentElement;box.querySelector(".sr").style.setProperty("--r",e.target.value);box.querySelector("b").textContent=+e.target.value||"Not rated"});
+document.addEventListener("change",e=>{if("rate" in (e.target.dataset||{}))patch({rating:rat(e.target.value)});
+ if("pages" in (e.target.dataset||{}))patch({pages:num(e.target.value)});
  if("current" in (e.target.dataset||{})){const b=books[openId],v=num(e.target.value);patch({current:b.pages?Math.min(v,b.pages):v})}
  if("reread" in (e.target.dataset||{})&&/^\d{4}-\d{2}$/.test(e.target.value))patch({rereads:[...(books[openId].rereads||[]),e.target.value]})});
 document.addEventListener("pointermove",e=>{const t=e.target.closest?.("[data-tip]"),tip=$("tip");if(!t){tip.hidden=true;return}tip.textContent=t.dataset.tip;tip.hidden=false;tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=(e.clientY-36)+"px"});
