@@ -1,0 +1,28 @@
+/* activity cards, weeks, records and book history */
+.acts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px}
+.act{border:1px solid var(--line);border-top:8px solid var(--sc);border-radius:10px;padding:14px 16px;background:color-mix(in srgb,var(--sc) 7%,var(--card));min-width:0}
+.act header{display:flex;gap:12px;align-items:center}.act header .mini{width:52px}.act h3{font:600 19px/1.2 "Fraunces",serif}.act header p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.stats>div{flex:1 1 86px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--sc,var(--c1)) 11%,var(--card))}
+.stats b{display:block;font:600 22px "Fraunces",serif}.stats span{font-size:12px;color:var(--mute)}
+.run{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--line);margin:4px 0}.run i{background:color-mix(in srgb,var(--sc,var(--c1)) 45%,var(--card))}.run em{background:var(--brass);min-width:3px}
+.note{margin:10px 0;padding:6px 12px;border-left:4px solid var(--brass);font-style:italic}
+.medals{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.medals span{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--brass) 28%,var(--card))}
+.act .acts{display:flex;gap:8px;margin-top:12px}
+.bigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.bigs>div{padding:14px;border-radius:10px;background:color-mix(in srgb,var(--c3) 14%,var(--card))}
+.bigs span{display:block;font-size:13px;color:var(--mute)}.bigs b{display:block;font:600 34px "Fraunces",serif}.bigs small{font-size:12px}
+.up{color:var(--c2);font-weight:600}.down{color:var(--c1);font-weight:600}
+h4{font:600 16px "Fraunces",serif;margin:18px 0 8px}
+.cols{display:flex;gap:5px;align-items:flex-end;min-height:110px}.cols>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+.cols i{display:block;width:100%;max-width:48px;min-height:3px;border-radius:4px 4px 0 0;background:var(--c3);opacity:.6}.cols .on i{opacity:1;background:var(--brass)}.cols span{font-size:11px;color:var(--mute);white-space:nowrap;height:14px}
+.records{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.record{text-align:left;padding:14px;border-radius:10px;border:2px solid var(--brass);background:color-mix(in srgb,var(--brass) 14%,var(--card));opacity:1;color:var(--ink)}.record span,.record small{display:block;font-size:13px;color:var(--mute)}.record b{display:block;font:600 26px "Fraunces",serif;margin:4px 0}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child{text-align:left}thead th{font-size:12px;color:var(--mute);font-weight:600}
+.vs{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}.vs span{width:60px;color:var(--mute);font-size:13px}.vs b{font:600 18px "Fraunces",serif}
+#dlg,#quickdlg{width:min(680px,94vw)}
+.way{width:100%;height:auto}.way polygon{fill:var(--sc,var(--c1));opacity:.18}.way polyline{fill:none;stroke:var(--sc,var(--c1));stroke-width:2.5;stroke-linejoin:round}.way circle{fill:var(--brass)}
+.timeline{list-style:none;margin:0;padding:0 0 0 14px;border-left:3px solid var(--sc,var(--c1))}.timeline li{position:relative;display:flex;gap:12px;align-items:baseline;padding:5px 0}
+.timeline li::before{content:"";position:absolute;left:-21px;top:12px;width:11px;height:11px;border-radius:99px;background:var(--card);border:3px solid var(--sc,var(--c1));box-sizing:border-box}.timeline li.mark::before{background:var(--brass);border-color:var(--brass)}
+.timeline time{width:92px;flex:none;font-size:13px;color:var(--mute)}.timeline button{border:0;background:none;padding:0;text-align:left;min-width:0;text-decoration:underline dotted}
+#pace .trend,#pace .pacetop{margin-bottom:22px}
+.cols>div{height:100%}
+.record:disabled{opacity:1;cursor:default;color:var(--ink)}

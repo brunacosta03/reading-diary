@@ -18,8 +18,7 @@ function drawPace(){
   const week=L.filter(s=>s.date>=d7);
   $("pace").innerHTML=`<div class="pacetop">${stat(fmt(main),"pages per hour"+(now?", last 30 days":""))}${stat(split(main),"minutes per page")}${stat(clock(week.reduce((a,s)=>a+s.minutes,0)),"time read this week")}${stat(clock(L.reduce((a,s)=>a+s.minutes,0)),"total time read")}</div>
    ${diff===null?"":`<p class="trend">${diff>0?"▲":diff<0?"▼":"■"} ${diff==0?"Same pace as":Math.abs(diff)+"% "+(diff>0?"faster":"slower")+" than"} the 30 days before</p>`}
-   ${L.length>1?bars(L.slice(-30).map(s=>({t:s.title+", "+day(s.date),l:day(s.date),v:Math.round(s.pages/s.minutes*60)})),Math.round(all),"Pages per hour in each session","var(--blue)").replace("dashed line: goal of","dashed line: your average,"):""}
-   <h3>Personal records</h3><div class="prs">${pr("Fastest session",fmt(fast.pages/fast.minutes*60)+" pages/h",fast)}${pr("Longest session",clock(long.minutes),long)}${pr("Most pages in one session",fmt(big.pages)+" pages",big)}</div>`;
+   ${L.length>1?bars(L.slice(-30).map(s=>({t:s.title+", "+day(s.date),l:day(s.date),v:Math.round(s.pages/s.minutes*60)})),Math.round(all),"Pages per hour in each session","var(--blue)").replace("dashed line: goal of","dashed line: your average,"):""}`;
 }
 // pace while you fill in the form
 document.addEventListener("input",e=>{if(!["ffrom","fto","fmin"].includes(e.target.id))return;const p=num($("fto").value)-num($("ffrom").value),m=num($("fmin").value);$("msg").textContent=p>0&&m>0?`Pace: ${fmt(p/m*60)} pages/h, ${split(p/m*60)} min per page`:""});

@@ -38,5 +38,6 @@ function render(){
  $("authors").innerHTML=hbars(Object.entries(count(b=>b.author)).sort((a,b)=>b[1]-a[1]).slice(0,8));
  recap(S,B);
  flair(S,B);
+ strava();
  if(openId&&$("dlg").open)drawBook();
 }
