@@ -194,4 +194,4 @@ document.addEventListener("input",e=>{
   else if(e.target.id=="serq"){serQuery=e.target.value.toLowerCase();filterSeries()}
 });
 document.addEventListener("change",e=>{const k={lsort:"sort",lrating:"rating",lyear:"year"}[e.target.id];if(k){lib[k]=e.target.value;lib.max=48;drawLibrary()}});
-function studio(){shell();banners();todayExtras();goalExtras();drawLibrary();seriesExtras();statExtras();recapExtras()}
+function studio(){shell();banners();todayExtras();goalExtras();drawLibrary();seriesExtras();statExtras();recapExtras();applyProfile()}

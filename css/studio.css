@@ -37,3 +37,6 @@ table.heatm td{padding:3px;text-align:center}table.heatm th{padding:3px 8px}.hea
 main{padding-bottom:100px}
 @media(max-width:700px){.pfan{display:none}.phero{padding:20px}.side kbd{display:none}.settings>div{right:auto;left:0}.lrow .right small{display:none}#lview{justify-self:start}}
 main section:not(#today) .card>.head,main .card>.head{background:none!important}main .card>.head h2{background:none!important;color:var(--ink)!important}
+.avatar{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px;background:rgb(255 255 255/.14);border:2px solid var(--brass);font-style:normal;font-size:20px}
+.photorow{display:flex;gap:12px;align-items:center}.photorow .avatar{width:64px;height:64px;font-size:30px}
+input[type=color]{height:40px;padding:3px;cursor:pointer}label.check input{width:auto;margin-right:6px}
