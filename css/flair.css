@@ -91,3 +91,5 @@
 .addpages{margin-top:14px}.addpages summary{cursor:pointer;font-weight:600;color:var(--ink)}.addpages form{margin-top:10px}.addpages .check{display:flex;gap:8px;align-items:center}.addpages .check input{width:auto}
 .favpick{display:block;margin:12px 18px 0;font-weight:600;font-size:14px}.favpick select{display:block;width:100%;margin-top:4px}.favpick.on select{border-color:var(--brass);border-width:2px}
 .feat.pick{--sc:var(--c1)}.feat.pick .favpick{margin:0;width:100%}
+.favchips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 18px 0}.favchips span{width:100%;font-weight:600;font-size:14px}
+.favchips button{font-size:13px;padding:4px 12px;border-radius:99px}.favchips button[aria-pressed=true]{background:var(--sc);border-color:var(--brass);color:#fff8ea;font-weight:600}.favchips button[aria-pressed=true]::before{content:"♥ "}

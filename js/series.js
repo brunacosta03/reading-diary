@@ -31,9 +31,16 @@ function seriesDetails(s){
 const monthYear=d=>d?new Date(d.slice(0,7)+"-15").toLocaleDateString("en-GB",{month:"short",year:"numeric"}):"";
 // favourites are always your own choice, never guessed from ratings
 const favPick=(label,list,chosen,attr)=>list.length?`<label class="favpick${list.some(b=>b.id==chosen)?" on":""}">♥ ${label}<select ${attr}><option value="">Choose one</option>${list.map(b=>`<option value="${esc(b.id)}"${b.id==chosen?" selected":""}>${esc(shortTitle(b.title))}</option>`).join("")}</select></label>`:"";
-document.addEventListener("change",async e=>{const d=e.target.dataset||{},kind="serfav" in d?"seriesFav":"yearfav" in d?"yearFav":"";if(!kind||!ready)return;
- const key=d.serfav??d.yearfav,value=e.target.value;e.target.blur();
- challenge={...challenge,[kind]:{...challenge[kind],[key]:value}};try{await store.settings()}catch(x){banner("Could not save your favourite.")}render()});
+// a series can have several favourites (older saves held just one)
+const seriesFavs=key=>[].concat(challenge.seriesFav?.[key]||[]);
+const favChips=s=>{const L=s.L.filter(b=>b.shelf!="to-read"),on=seriesFavs(s.key);
+  return s.L.length>1&&L.length?`<div class="favchips"><span>♥ Your favourites, pick as many as you like</span>${L.map(b=>`<button type="button" data-serfav="${esc(s.key)}" data-book="${esc(b.id)}" aria-pressed="${on.includes(b.id)}">${esc(shortTitle(b.title))}</button>`).join("")}</div>`:""};
+document.addEventListener("click",async e=>{const el=e.target.closest?.("[data-serfav]");if(!el||!ready)return;
+ const {serfav:key,book}=el.dataset,list=seriesFavs(key),next=list.includes(book)?list.filter(i=>i!=book):[...list,book];
+ challenge={...challenge,seriesFav:{...challenge.seriesFav,[key]:next}};try{await store.settings()}catch(x){banner("Could not save your favourite.")}render()});
+document.addEventListener("change",async e=>{const key=e.target.dataset?.yearfav;if(!key||!ready)return;
+ const value=e.target.value;e.target.blur();
+ challenge={...challenge,yearFav:{...challenge.yearFav,[key]:value}};try{await store.settings()}catch(x){banner("Could not save your favourite.")}render()});
 function seriesCard(s){
   const vols=[...s.L.map(b=>({no:b.no,html:`<button class="v ${b.shelf}" data-open="${esc(b.id)}" data-tip="${esc(shortTitle(b.title))}" aria-label="${esc(b.title)}">${spine({...b,title:shortTitle(b.title)},true)}<small>${esc(b.label)}${rat(b.rating)?stars(b.rating)+`<b>${rat(b.rating)}</b>`:""}</small></button>`})),
     ...s.gaps.map(n=>({no:n,html:`<span class="v gap" data-tip="Volume ${n} is not in your library"><span class="cover"><b>?</b></span><small>${n}</small></span>`}))].sort((a,b)=>a.no-b.no).map(c=>c.html).join("");
@@ -47,7 +54,7 @@ function seriesCard(s){
     <div class="vols">${vols}</div>
     <div class="prog"><div class="bar"><i style="width:${s.read/s.L.length*100}%"></i></div><span>${s.read} of ${s.L.length} read</span></div>
     ${facts?`<dl>${facts}</dl>`:""}
-    ${s.L.length>1?favPick("Your favourite",s.L.filter(b=>b.shelf!="to-read"),challenge.seriesFav?.[s.key],`data-serfav="${esc(s.key)}"`):""}
+    ${favChips(s)}
     ${next?`<p class="next">${esc(next)}</p>`:""}
   </article>`;
 }
