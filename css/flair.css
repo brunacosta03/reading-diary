@@ -1,0 +1,83 @@
+/* colour, covers and details on every page */
+.card{--sc:var(--c1)}
+/* coloured header on each card */
+.card:not(.fold):not(.big):not(.ser)>h2:first-child,.card:not(.ser)>.head:first-child{margin:-20px -20px 16px;padding:13px 20px;background:var(--sc);color:#fff8ea;border-radius:5px 5px 0 0}
+.card>.head:first-child h2{color:inherit;margin:0}.card>.head .seg{background:rgb(255 255 255/.16)}.card>.head .seg button{color:#fff8ea}.card>.head .seg button[aria-pressed=true]{background:#fff8ea;color:#2a1b10}
+.card>h2 small,.card>.head small{font:500 13px var(--body);opacity:.85;margin-left:10px}
+.card:has(#log),.card:has(#pace),.card:has(#period),.card:has(#months),.card:has(#rauthors),.card:has(#smonths){--sc:var(--c3)}
+.card:has(#heat),.card:has(#daily),.card:has(#goal),.card:has(#years),.card:has(#rmonths){--sc:var(--c2)}
+.card:has(#pile),.card:has(#ratings),.card:has(#rbooks),.card:has(#tshelf){--sc:var(--c5)}
+.card:has(#wall),.card:has(#authors),.card:has(#yoy),.card:has(#list){--sc:var(--c4)}
+.fold{border-left:10px solid var(--c2)}.fold+.fold{border-left-color:var(--c3)}
+/* solid tiles */
+.tiles .card,.tiles .card:nth-child(n){border:0;border-radius:8px;background:var(--c1);color:#fff8ea;box-shadow:4px 5px 0 var(--line)}
+.tiles .card:nth-child(4n+2){background:var(--c2)}.tiles .card:nth-child(4n+3){background:var(--c3)}.tiles .card:nth-child(4n){background:var(--c4)}
+.tiles .card .s{color:inherit;opacity:.88}.tiles .card .n{color:inherit;font-size:36px}
+/* covers on a wooden ledge */
+.mini{border:0;background:none;padding:0;border-radius:0;display:block;width:68px;flex:none}.mini .cover{width:100%;transition:transform .2s}.mini .cover b{font-size:10px}
+.mini:hover .cover,.mini:focus-visible .cover{transform:translateY(-6px)}
+.ledge{display:flex;flex-wrap:wrap;gap:14px 0}.ledge .mini{width:80px;padding:0 6px;border-bottom:8px solid var(--wood)}
+/* small facts */
+.facts{display:flex;flex-wrap:wrap;gap:10px 24px;margin:14px 0 0}.facts dt{font-size:12px;color:var(--mute)}.facts dd{margin:0;font:600 18px "Fraunces",serif}
+.tag{display:inline-block;margin:12px 0 0;padding:3px 12px;border-radius:99px;background:var(--sc);color:#fff8ea;font-size:13px;font-weight:600}
+.hero .card:has(#now){background:linear-gradient(color-mix(in srgb,var(--sc) 13%,var(--paper)),color-mix(in srgb,var(--sc) 13%,var(--paper)))}
+/* highlights */
+.hl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.feat{display:flex;gap:14px;align-items:center;padding:14px;border-radius:8px;background:color-mix(in srgb,var(--sc) 12%,var(--card));border-left:8px solid var(--sc);min-width:0}
+.feat div{min-width:0}.feat div>span:not(.sr),.feat small{display:block;font-size:13px;color:var(--mute)}.feat b{display:block;font:600 18px/1.2 "Fraunces",serif;overflow-wrap:anywhere;margin:2px 0}
+.feat.plain{background:var(--sc);border:0;color:#fff8ea}.feat.plain div>span,.feat.plain small{color:inherit;opacity:.85}.feat.plain b{font-size:26px}
+/* authors */
+.authors{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.author{border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--sc) 10%,var(--card));padding-bottom:14px}
+.author header{display:flex;gap:12px;align-items:center;padding:10px 14px;background:var(--sc);color:#fff8ea}.author header>span{font:600 30px "Fraunces",serif;opacity:.7}
+.author h3{font:italic 600 19px "Fraunces",serif}.author p{margin:0;font-size:13px;opacity:.85}.author .ledge{padding:14px 8px 0}
+/* lists take the colour of their book */
+#feed .row{border-left:6px solid var(--sc,var(--line));padding-left:12px}
+#list .book .cover{margin-bottom:0}#list .book .t{border-top:8px solid var(--sc,var(--wood));padding-top:6px}
+.pr{border:0;background:var(--c3);color:#fff8ea}.pr .s{color:inherit;opacity:.85}.pr:nth-child(2){background:var(--c2)}.pr:nth-child(3){background:var(--c1)}
+.au:nth-child(5n+2) .bar i,#years>div:nth-child(3n+2) .bar i{background:var(--c2)}.au:nth-child(5n+3) .bar i,#years>div:nth-child(3n) .bar i{background:var(--c3)}.au:nth-child(5n+4) .bar i{background:var(--c4)}.au:nth-child(5n) .bar i{background:var(--c5)}
+#years .bar,#ratings .bar{height:12px;border-radius:6px}#ratings .bar i{background:var(--brass)}
+/* recap banners */
+.card.big{flex-wrap:wrap;gap:18px}.fanrow{display:flex;justify-content:center;margin-left:auto}.fanrow .mini{width:86px;margin-left:-14px}
+.fanrow .mini:nth-child(odd){transform:rotate(-5deg)}.fanrow .mini:nth-child(even){transform:rotate(5deg)}
+#dlg h3{margin:-4px 0 6px;padding:10px 14px;border-radius:8px;background:var(--sc,var(--c1));color:#fff8ea}
+@media(max-width:640px){.mini{width:58px}.ledge .mini{width:25%;padding:0 5px}.fanrow{margin:0 auto}.fanrow .mini{width:64px}}
+/* stars, with halves and quarters */
+.ser .v small{white-space:normal}.ser .v small .sr{display:block;font-size:12px;letter-spacing:0}
+.feat .sr{font-size:17px}.feat small.inl{display:inline}
+.author header .sr{background-image:linear-gradient(90deg,var(--brass) calc(var(--r)*20%),rgb(255 255 255/.35) 0);letter-spacing:0;margin-left:6px}
+.rcols{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;align-items:end}.rcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+.rcol b{font:600 12px var(--body)}.rcol i{display:block;width:100%;min-height:3px;border-radius:4px 4px 0 0;background:var(--brass);opacity:.55}.rcol.whole i{opacity:1}
+.rcol span{font-size:11px;color:var(--mute);border-top:1px solid var(--line);width:100%;text-align:center;padding-top:3px;white-space:nowrap}.rcol.whole span{color:var(--ink);font-weight:700}
+@media(max-width:640px){.rcol span{font-size:9px}.rcol:not(.whole) span{visibility:hidden}}
+/* the open book keeps its paper and ribbon */
+.hero .card>h2:first-child{margin:0 0 16px;padding:0;background:none;color:var(--sc)}
+.card:has(.ch){background:color-mix(in srgb,var(--brass) 20%,var(--card))}
+.ch .badge{background:var(--c1);color:#fff8ea;border-color:var(--brass)}.ch .badge strong,.ch .badge em{color:#fff8ea}.ch .badge em{background:var(--c2)}
+
+/* the year story */
+#story[open]{box-shadow:0 0 0 5px var(--brass),0 30px 80px rgb(0 0 0/.55)}
+#story .sl{position:relative;z-index:1;justify-content:safe center;overflow:auto;padding:48px 26px 28px;gap:18px;background:radial-gradient(120% 60% at 50% 0,rgb(255 255 255/.22),transparent 60%),linear-gradient(transparent 55%,rgb(0 0 0/.35))}
+#story .dots,#story .x{z-index:2}
+#story h3{color:#fff8ea;text-wrap:balance;text-shadow:0 2px 12px rgb(0 0 0/.35)}#story p{margin:0;font-size:16px;line-height:1.5}
+#story .plate{background:#fff8ea;color:#2a1b10;border:3px double var(--brass);outline:6px solid #fff8ea;border-radius:8px;padding:12px 30px 10px;transform:rotate(-2deg);box-shadow:0 18px 34px rgb(0 0 0/.35);margin:6px}
+#story .plate .huge{font-size:88px;color:var(--c1)}#story .plate.wide .huge{font-size:64px}#story .plate span{font:italic 600 18px "Fraunces",serif}
+#story .wall{position:absolute;inset:-40px -30px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-content:center;transform:rotate(-8deg) scale(1.08);opacity:.34}
+#story .wall .cover{width:100%;transform:none}#story .wall .cover:nth-child(odd){translate:0 16px}
+#story .bigbook{position:relative;margin:4px 0 14px}#story .bigbook .cover{width:190px;transform:rotate(-4deg);box-shadow:0 0 70px rgb(255 236 190/.45),0 24px 40px rgb(0 0 0/.45)}
+#story .bigbook em{position:absolute;right:-42px;bottom:-12px;z-index:2;background:var(--brass);color:#2a1b10;font:700 16px "Fraunces",serif;padding:10px 14px;border-radius:99px;transform:rotate(7deg);box-shadow:0 6px 16px rgb(0 0 0/.35)}
+#story .arc{display:flex;justify-content:center;padding:14px 0 10px}#story .arc>div{margin:0 -15px;transform:rotate(calc((var(--i) - (var(--n) - 1)/2)*8deg)) translateY(calc((var(--i) - (var(--n) - 1)/2)*(var(--i) - (var(--n) - 1)/2)*7px))}
+#story .arc .cover{width:92px;transform:none;box-shadow:-6px 10px 22px rgb(0 0 0/.4)}#story .arc .cover b{font-size:12px}
+#story h3.name{font-size:36px}#story .sr{font-size:24px;background-image:linear-gradient(90deg,var(--brass) calc(var(--r)*20%),rgb(255 255 255/.3) 0)}
+#story .tower{width:220px;display:flex;flex-direction:column-reverse;align-items:center;gap:2px}#story .tower i{height:13px;border-radius:3px;background:var(--brass);box-shadow:inset 8px 0 rgb(0 0 0/.18)}
+#story .tower i:nth-child(3n+2){background:#fff8ea}#story .tower i:nth-child(3n){background:#e8a598}
+#story .months{display:flex;gap:6px;align-items:flex-end}#story .months span{display:flex;flex-direction:column;align-items:center;gap:6px;width:22px;font-size:12px}
+#story .months i{display:block;width:100%;min-height:4px;border-radius:5px 5px 0 0;background:rgb(255 255 255/.45)}#story .months .top i{background:var(--brass)}
+#story .grid9{display:grid;grid-template-columns:repeat(3,88px);gap:10px}#story .grid9 .cover{width:88px;transform:none}#story .grid9 .cover b{font-size:11px}
+#story .sums{display:flex;gap:10px;justify-content:center}#story .sums span{background:#fff8ea;color:#2a1b10;border-radius:8px;padding:8px 12px;font-size:12px;min-width:84px;max-width:130px}#story .sums b{display:block;font:600 24px "Fraunces",serif;color:var(--c1)}
+@media(max-height:700px){#story .grid9{grid-template-columns:repeat(3,68px)}#story .grid9 .cover{width:68px}#story .bigbook .cover{width:140px}}
+@media(prefers-reduced-motion:no-preference){#story .bigbook,#story .arc,#story .grid9,#story .plate{animation:rise .6s cubic-bezier(.2,.8,.3,1.2) both}@keyframes rise{from{opacity:0;translate:0 30px}}
+#story .tower i{animation:rise .4s calc(var(--i)*60ms) both}}
+/* recap banners keep the same deep colour in both lamps */
+.card.big{background:var(--c1);border-color:var(--c1);color:#fff8ea}.card.big select{background:#fff8ea;color:#2a1b10}
+#story .arc{margin-bottom:28px}

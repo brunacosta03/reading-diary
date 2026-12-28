@@ -6,9 +6,10 @@
 <title>Reading diary</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/base.css?v=10">
-<link rel="stylesheet" href="css/room.css?v=10">
-<link rel="stylesheet" href="css/palettes.css?v=10">
+<link rel="stylesheet" href="css/base.css?v=12">
+<link rel="stylesheet" href="css/room.css?v=12">
+<link rel="stylesheet" href="css/palettes.css?v=12">
+<link rel="stylesheet" href="css/flair.css?v=12">
 </head>
 <body>
 <div class="app">
@@ -22,6 +23,7 @@
 <div class="hero"><div class="card"><h2>Now reading</h2><div id="now"></div></div>
 <div class="card"><h2>Today's goal</h2><div id="ring"></div></div></div>
 <div class="cta"><button id="play">▶ Play my year</button><button id="pick">Pick my next read</button></div>
+<div class="card"><h2>Your to-read pile <small id="pilecount"></small></h2><div id="pile"></div></div>
 <div class="card"><h2>Stamp a session</h2>
 <form id="log" class="form">
 <label class="wide">Book<select id="fbook" required></select></label>
@@ -45,11 +47,13 @@
 
 <section id="goalstab" hidden>
 <div class="card" id="ch"></div>
+<div class="card"><h2>Trophy shelf of the year <small id="wallcount"></small></h2><div id="wall"></div></div>
 <div class="card"><div class="head"><h2>Reading goals</h2><div class="seg" id="period"><button data-p="year" aria-pressed="true">Yearly</button><button data-p="month">Monthly</button><button data-p="week">Weekly</button></div></div><div class="goals" id="goals"></div></div>
-<div class="card"><h2>Daily goal</h2><p class="chline">My daily goal is <input id="goal" type="number" min="1" value="50" aria-label="Daily goal in pages"> pages.</p></div>
+<div class="card"><h2>Daily goal</h2><p class="chline">My daily goal is <input id="goal" type="number" min="1" value="50" aria-label="Daily goal in pages"> pages.</p><div id="goalfacts"></div></div>
 </section>
 
 <section id="books" hidden>
+<div class="tiles" id="btiles"></div>
 <details class="card fold"><summary>Import from Goodreads</summary>
 <p class="s">On a computer, go to goodreads.com: My Books, Import and export, Export Library. Download the CSV and choose it here. You can reimport at any time without duplicating books.</p>
 <input type="file" id="csv" accept=".csv,text/csv"><div class="s" id="imsg" role="status"></div></details>
@@ -72,21 +76,22 @@
 <div class="tiles" id="stiles"></div>
 <div class="card"><div class="head"><h2>Year against year</h2><div class="seg" id="yoymode"><button data-yoy="books" aria-pressed="true">Books</button><button data-yoy="pages">Pages</button></div></div><div id="yoy"></div></div>
 <div class="card"><h2>Logged pages per month</h2><div id="months"></div></div>
-<div class="two"><div class="card"><h2>Books read per year</h2><div id="years"></div></div>
-<div class="card"><h2>Your ratings</h2><div id="ratings"></div></div></div>
+<div class="card"><h2>Your ratings</h2><div id="ratings"></div></div>
+<div class="card"><h2>Books read per year</h2><div id="years"></div></div>
+<div class="card"><h2>Five star shelf <small id="lovedcount"></small></h2><div id="loved"></div></div>
 <div class="card"><h2>Most read authors</h2><div id="authors"></div></div>
 <button id="export">Export sessions (CSV)</button>
 </section>
 
 <section id="srecap" hidden>
-<div class="card big"><div><h2>Your year in sessions</h2><div id="sbig"></div></div><select id="syear" aria-label="Year"></select></div>
+<div class="card big"><div><h2>Your year in sessions</h2><div id="sbig"></div></div><div class="fanrow" id="sfan"></div><select id="syear" aria-label="Year"></select></div>
 <div class="tiles" id="sestiles"></div>
 <div class="card"><h2>Pages logged each month</h2><div id="smonths"></div></div>
 <div class="card"><h2>Session highlights</h2><div id="shigh" class="hl"></div></div>
 </section>
 
 <section id="recap" hidden>
-<div class="card big"><div><h2>Your year in books</h2><div id="rbig"></div></div><select id="ryear" aria-label="Year"></select></div>
+<div class="card big"><div><h2>Your year in books</h2><div id="rbig"></div></div><div class="fanrow" id="rfan"></div><select id="ryear" aria-label="Year"></select></div>
 <div class="card"><div id="rch"></div><p class="chline">My goal is <input id="cgoal" type="number" min="1" placeholder="set" aria-label="Books goal for this year"> books this year. Goodreads counts <input id="ccount" type="number" min="0" aria-label="Count shown on Goodreads"> so far.</p></div>
 <div class="tiles" id="rtiles"></div>
 <div class="card"><h2>Highlights</h2><div id="rhigh" class="hl"></div></div>
@@ -97,26 +102,27 @@
 </main>
 </div>
 <dialog id="dlg"></dialog><dialog id="sdlg"></dialog><div id="tip" hidden></div><dialog id="story"></dialog>
-<script src="js/utils.js?v=10"></script>
-<script src="js/storage.js?v=10"></script>
-<script src="js/components.js?v=10"></script>
-<script src="js/tags.js?v=10"></script>
-<script src="js/covers.js?v=10"></script>
-<script src="js/render.js?v=10"></script>
-<script src="js/pace.js?v=10"></script>
-<script src="js/calendar.js?v=10"></script>
-<script src="js/series.js?v=10"></script>
-<script src="js/yoy.js?v=10"></script>
-<script src="js/recap.js?v=10"></script>
-<script src="js/goals.js?v=10"></script>
-<script src="js/sessions.js?v=10"></script>
-<script src="js/edit-session.js?v=10"></script>
-<script src="js/goodreads.js?v=10"></script>
-<script src="js/settings.js?v=10"></script>
-<script src="js/book-card.js?v=10"></script>
-<script src="js/demo.js?v=10"></script>
-<script src="js/shelf.js?v=10"></script>
-<script src="js/story.js?v=10"></script>
-<script src="js/main.js?v=10"></script>
+<script src="js/utils.js?v=12"></script>
+<script src="js/storage.js?v=12"></script>
+<script src="js/components.js?v=12"></script>
+<script src="js/tags.js?v=12"></script>
+<script src="js/covers.js?v=12"></script>
+<script src="js/flair.js?v=12"></script>
+<script src="js/render.js?v=12"></script>
+<script src="js/pace.js?v=12"></script>
+<script src="js/calendar.js?v=12"></script>
+<script src="js/series.js?v=12"></script>
+<script src="js/yoy.js?v=12"></script>
+<script src="js/recap.js?v=12"></script>
+<script src="js/goals.js?v=12"></script>
+<script src="js/sessions.js?v=12"></script>
+<script src="js/edit-session.js?v=12"></script>
+<script src="js/goodreads.js?v=12"></script>
+<script src="js/settings.js?v=12"></script>
+<script src="js/book-card.js?v=12"></script>
+<script src="js/demo.js?v=12"></script>
+<script src="js/shelf.js?v=12"></script>
+<script src="js/story.js?v=12"></script>
+<script src="js/main.js?v=12"></script>
 </body>
 </html>

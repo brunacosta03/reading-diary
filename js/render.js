@@ -37,5 +37,6 @@ function render(){
  const R=count(b=>b.rating);$("ratings").innerHTML=hbars(rated.length?[...new Set([5,4.5,4,3.5,3,2.5,2,1.5,1,0.5,...Object.keys(R).map(Number)])].sort((a,b)=>b-a).map(n=>[n,R[n]||0,stars(n)+(n%1?" "+n:"")]):[]);
  $("authors").innerHTML=hbars(Object.entries(count(b=>b.author)).sort((a,b)=>b[1]-a[1]).slice(0,8));
  recap(S,B);
+ flair(S,B);
  if(openId&&$("dlg").open)drawBook();
 }
