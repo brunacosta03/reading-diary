@@ -6,7 +6,7 @@ $("export").onclick=async()=>{const q=v=>{let s=String(v??"");if(/^[=+\-@]/.test
  try{await downloads.save({filename:"reading-sessions.csv",data:csv})}catch{}};
 $("fdate").value=iso(new Date());
 const setTheme=t=>{document.documentElement.dataset.theme=t;ls.set("theme",t)};if(!window.claude&&ls.get("theme"))setTheme(ls.get("theme"));
-$("theme").onclick=()=>{const t=document.documentElement.dataset.theme;const dark=t?t=="dark":matchMedia("(prefers-color-scheme: dark)").matches;setTheme(dark?"light":"dark")};
+$("theme").onclick=()=>{const dark=getComputedStyle(document.documentElement).colorScheme.includes("dark");setTheme(dark?"light":"dark")};
 $("range").onclick=e=>{const r=+e.target.dataset.r;if(!r)return;range=r;for(const b of $("range").children)b.setAttribute("aria-pressed",b==e.target);render()};
 $("backup").onclick=async()=>{const data=JSON.stringify({books,sessions,goal,challenge,covers:foundCovers()});
  if(downloads){try{await downloads.save({filename:"reading-backup.json",data})}catch{}}else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download="reading-backup.json";a.click()}};

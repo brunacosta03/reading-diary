@@ -6,28 +6,25 @@
 <title>Reading diary</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/base.css?v=23">
-<link rel="stylesheet" href="css/room.css?v=23">
-<link rel="stylesheet" href="css/palettes.css?v=23">
-<link rel="stylesheet" href="css/flair.css?v=23">
-<link rel="stylesheet" href="css/strava.css?v=23">
-<link rel="stylesheet" href="css/studio.css?v=23">
+<link rel="stylesheet" href="css/base.css?v=24">
+<link rel="stylesheet" href="css/room.css?v=24">
+<link rel="stylesheet" href="css/palettes.css?v=24">
+<link rel="stylesheet" href="css/flair.css?v=24">
+<link rel="stylesheet" href="css/strava.css?v=24">
+<link rel="stylesheet" href="css/studio.css?v=24">
 </head>
 <body>
 <div class="app">
 <aside><h1>Reading diary</h1>
-<nav role="tablist"><button data-tab="today" aria-selected="true">Today</button><button data-tab="training">Training</button><button data-tab="goalstab">Goals</button><button data-tab="books">Books</button><button data-tab="series">Series</button><button data-tab="stats">Stats</button><button data-tab="recap">Book recap</button><button data-tab="srecap">Session recap</button></nav>
-<div class="side"><select id="pal" aria-label="Colour palette"><option value="library">Old library</option><option value="midnight">Midnight and amber</option><option value="rose">Rose and sage</option></select><button id="theme">Lamp on or off</button><button id="backup">Back up data</button><button id="restore">Restore backup</button><button id="demo">Preview with sample data</button><input type="file" id="rfile" accept=".json" hidden></div></aside>
+<nav role="tablist"><button data-tab="today" aria-selected="true">Today</button><button data-tab="training">Journal</button><button data-tab="goalstab">Goals</button><button data-tab="books">Library</button><button data-tab="series">Sagas</button><button data-tab="stats">Insights</button><button data-tab="recap">Year in books</button><button data-tab="srecap">Year in pages</button></nav>
+<div class="side"><select id="pal" aria-label="Theme"><option value="library">Old library</option><option value="academia">Dark academia</option><option value="romance">Fluffy romance</option><option value="fantasy">Fantasy</option></select><button id="theme">Lamp on or off</button><button id="backup">Back up data</button><button id="restore">Restore backup</button><button id="demo">Preview with sample data</button><input type="file" id="rfile" accept=".json" hidden></div></aside>
 <main>
 <div id="banner" class="banner" hidden></div>
 
 <section id="today">
 <div class="hero"><div class="card"><h2>Now reading</h2><div id="now"></div><button type="button" class="addbtn" data-addbook>+ Start or add a book</button></div>
 <div class="card"><h2>Today's goal</h2><div id="ring"></div></div></div>
-<div class="cta"><button id="play">▶ Play my year</button><button id="pick">Pick my next read</button></div>
-<div class="card favcard"><h2>♥ Your favourites <small id="favscount"></small></h2><div id="favs"></div></div>
-<div class="card"><h2>Your to-read pile <small id="pilecount"></small></h2><div id="pile"></div></div>
-<div class="card"><h2>Stamp a session</h2>
+<div class="card"><h2>Log a session</h2>
 <form id="log" class="form">
 <label class="wide">Book<select id="fbook" required></select></label>
 <label>Date<input id="fdate" type="date" required></label>
@@ -38,12 +35,15 @@
 <button class="p wide" id="save">Save session</button>
 <button type="button" class="wide" id="timer">Start timer</button>
 </form><div class="s" id="msg" role="status"></div></div>
-<div class="card"><h2>Reading calendar</h2><div id="heat"></div></div>
+<div class="cta"><button id="play">▶ Play my year</button><button id="pick">Pick my next read</button></div>
+<div class="card favcard"><h2>♥ Your favourites <small id="favscount"></small></h2><div id="favs"></div></div>
+<div class="card"><h2>Your to-read pile <small id="pilecount"></small></h2><div id="pile"></div></div>
 </section>
 
 <section id="training" hidden>
 <div class="tiles" id="tiles"></div>
 <div class="card"><h2>This week</h2><div id="week"></div></div>
+<div class="card"><h2>Reading calendar</h2><div id="heat"></div></div>
 <div class="card"><h2>Your records</h2><div id="records"></div></div>
 <div class="card"><h2>Reading pace</h2><div id="pace"></div></div>
 <div class="card"><div class="head"><h2>Pages per day</h2><div class="seg" id="range"><button data-r="7">7 days</button><button data-r="30" aria-pressed="true">30 days</button><button data-r="90">90 days</button></div></div><div id="daily"></div></div>
@@ -114,31 +114,31 @@
 </div>
 <dialog id="quickdlg"></dialog>
 <dialog id="dlg"></dialog><dialog id="sdlg"></dialog><div id="tip" hidden></div><dialog id="story"></dialog>
-<script src="js/utils.js?v=23"></script>
-<script src="js/storage.js?v=23"></script>
-<script src="js/components.js?v=23"></script>
-<script src="js/tags.js?v=23"></script>
-<script src="js/covers.js?v=23"></script>
-<script src="js/flair.js?v=23"></script>
-<script src="js/render.js?v=23"></script>
-<script src="js/pace.js?v=23"></script>
-<script src="js/calendar.js?v=23"></script>
-<script src="js/series.js?v=23"></script>
-<script src="js/yoy.js?v=23"></script>
-<script src="js/recap.js?v=23"></script>
-<script src="js/goals.js?v=23"></script>
-<script src="js/add-finish.js?v=23"></script>
-<script src="js/sessions.js?v=23"></script>
-<script src="js/edit-session.js?v=23"></script>
-<script src="js/goodreads.js?v=23"></script>
-<script src="js/settings.js?v=23"></script>
-<script src="js/book-card.js?v=23"></script>
-<script src="js/strava.js?v=23"></script>
-<script src="js/profile.js?v=23"></script>
-<script src="js/studio.js?v=23"></script>
-<script src="js/demo.js?v=23"></script>
-<script src="js/shelf.js?v=23"></script>
-<script src="js/story.js?v=23"></script>
-<script src="js/main.js?v=23"></script>
+<script src="js/utils.js?v=24"></script>
+<script src="js/storage.js?v=24"></script>
+<script src="js/components.js?v=24"></script>
+<script src="js/tags.js?v=24"></script>
+<script src="js/covers.js?v=24"></script>
+<script src="js/flair.js?v=24"></script>
+<script src="js/render.js?v=24"></script>
+<script src="js/pace.js?v=24"></script>
+<script src="js/calendar.js?v=24"></script>
+<script src="js/series.js?v=24"></script>
+<script src="js/yoy.js?v=24"></script>
+<script src="js/recap.js?v=24"></script>
+<script src="js/goals.js?v=24"></script>
+<script src="js/add-finish.js?v=24"></script>
+<script src="js/sessions.js?v=24"></script>
+<script src="js/edit-session.js?v=24"></script>
+<script src="js/goodreads.js?v=24"></script>
+<script src="js/settings.js?v=24"></script>
+<script src="js/book-card.js?v=24"></script>
+<script src="js/strava.js?v=24"></script>
+<script src="js/profile.js?v=24"></script>
+<script src="js/studio.js?v=24"></script>
+<script src="js/demo.js?v=24"></script>
+<script src="js/shelf.js?v=24"></script>
+<script src="js/story.js?v=24"></script>
+<script src="js/main.js?v=24"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@ const total=y=>readIn(y)+num(challenge[y]?.extra);
 function challengeCard(y){
  const g=num(challenge[y]?.target),n=total(y),now=new Date(),cur=String(now.getFullYear());
  const badge=`<div class="badge">${g&&n>=g?"<em>Completed</em>":""}<strong>${esc(y)}</strong>Reading<br>challenge</div>`;
- if(!g)return `<div class="ch">${badge}<div><h2>${esc(y)} reading challenge</h2><p>${n} books read. Set a goal under Book recap to track it.</p><button data-challenge>Set a goal</button></div></div>`;
+ if(!g)return `<div class="ch">${badge}<div><h2>${esc(y)} reading challenge</h2><p>${n} books read. Set a goal under Year in books to track it.</p><button data-challenge>Set a goal</button></div></div>`;
  const doy=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/864e5),days=new Date(now.getFullYear(),1,29).getMonth()==1?366:365;
  const d=n-Math.floor(g*doy/days),pace=y!=cur?"":d>0?`${d} ${d==1?"book":"books"} ahead of schedule`:d<0?`${-d} ${d==-1?"book":"books"} behind schedule`:"Right on schedule";
  return `<div class="ch">${badge}<div><h2>${esc(y)} reading challenge</h2><div>${n>=g?"Congrats! ":""}You have read <b>${n}</b> books of your goal of <b>${g}</b>.</div><div class="bar"><i style="width:${Math.min(100,n/g*100)}%"></i></div><div class="mid s">${Math.round(n/g*100)}%</div><div class="mid">${pace}</div><button class="full" data-challenge style="width:100%;margin-top:10px">View challenge</button></div></div>`}

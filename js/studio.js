@@ -16,11 +16,11 @@ function banners(){
   const hour=new Date().getHours(),hello=hour<12?"Good morning":hour<19?"Good afternoon":"Good evening";
   const P={
     today:[`${hello}, Bruna`,new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}),[[today,"pages today"],[st.now,"day streak"],[total(y),"books in "+y],[cur.length,"on the go"]],[...cur,...done.filter(b=>!cur.some(c=>c.id==b.id))]],
-    training:["Training log","Every session, like a run",[[S.length,"sessions"],[fmt(S.reduce((a,s)=>a+s.pages,0)),"pages logged"],[clock(S.reduce((a,s)=>a+num(s.minutes),0)),"time read"],[st.best,"best streak"]],done],
+    training:["Reading journal","Every session you have logged",[[S.length,"sessions"],[fmt(S.reduce((a,s)=>a+s.pages,0)),"pages logged"],[clock(S.reduce((a,s)=>a+num(s.minutes),0)),"time read"],[st.best,"best streak"]],done],
     goalstab:["Goals and trophies",`What ${y} is building up to`,[[total(y),"books"],[num(challenge[y]?.target)||"not set","book goal"],[goal,"pages a day"]],done],
     books:["Your library","Everything you own, finished or want",[[Object.keys(books).length,"books"],[read.length,"finished"],[Object.values(books).filter(b=>b.shelf=="to-read").length,"waiting"]],[...read].sort((a,b)=>String(b.dateRead).localeCompare(a.dateRead))],
-    series:["Sagas and series","Where you are in every world",[[series.length,"series"],[series.filter(s=>s.state=="done").length,"complete"],[series.filter(s=>s.state=="reading"||s.state=="started").length,"open"]],series.flatMap(s=>s.L.slice(0,1))],
-    stats:["The numbers","Your whole reading life",[[read.length,"books"],[stars1(mean(read.map(b=>rat(b.rating)).filter(Boolean)))||"0","average stars"],[new Set(read.map(b=>b.author)).size,"authors"]],top]
+    series:["Sagas and series","Where you are in every world",[[series.length,"series"],[series.filter(s=>s.state=="done").length,"complete"],[series.filter(s=>s.state=="reading"||s.state=="started").length,"open"],[fmt(series.map(seriesDetails).reduce((a,s)=>a+s.pages,0)),"pages"]],series.flatMap(s=>s.L.slice(0,1))],
+    stats:["Insights","Your whole reading life",[[read.length,"books"],[stars1(mean(read.map(b=>rat(b.rating)).filter(Boolean)))||"0","average stars"],[new Set(read.map(b=>b.author)).size,"authors"],[fmt(Math.max(0,reads().reduce((a,r)=>a+num(r.pages),0))),"pages"],[total(y),"books in "+y]],top]
   };
   for(const [id,[title,sub,stats,covers]] of Object.entries(P)){
     const el=slot("ph-"+id,"afterbegin",$(id));el.className="phero";

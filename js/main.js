@@ -1,6 +1,7 @@
 // Palette, next read picker and start up
 const setPal=p=>{document.documentElement.dataset.pal=p;$("pal").value=p};
-if(["library","midnight","rose"].includes(ls.get("pal")))setPal(ls.get("pal"));
+const THEMES=["library","academia","romance","fantasy"],oldPal={midnight:"fantasy",rose:"romance"}[ls.get("pal")]||ls.get("pal");
+setPal(THEMES.includes(oldPal)?oldPal:"library");
 $("pal").onchange=()=>{setPal($("pal").value);ls.set("pal",$("pal").value)};
 $("pick").onclick=()=>{const L=Object.values(books).filter(b=>b.shelf=="to-read");if(!L.length){banner("Your to-read shelf is empty.");return}
  openId=null;const d=$("dlg");let n=0;const spin=()=>{const b=L[Math.floor(Math.random()*L.length)],last=++n>=14;

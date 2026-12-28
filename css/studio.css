@@ -40,3 +40,11 @@ main section:not(#today) .card>.head,main .card>.head{background:none!important}
 .avatar{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px;background:rgb(255 255 255/.14);border:2px solid var(--brass);font-style:normal;font-size:20px}
 .photorow{display:flex;gap:12px;align-items:center}.photorow .avatar{width:64px;height:64px;font-size:30px}
 input[type=color]{height:40px;padding:3px;cursor:pointer}label.check input{width:auto;margin-right:6px}
+/* one accent per theme: tabs, banners and headings stay quiet so the covers bring the colour */
+nav button,nav button:nth-child(n){background:color-mix(in srgb,var(--wood) 82%,#fff);color:#f3ead8}
+nav button[aria-selected=true],nav button[aria-selected=true]:nth-child(n){background:var(--c1);color:#fff}
+main .phero{background:linear-gradient(120deg,var(--c1),color-mix(in srgb,var(--c1) 50%,#000))!important}
+main .card:not(.big):not(.ser)>h2{background:none!important;color:var(--ink)!important}
+.cta button+button{background:var(--card);color:var(--ink);border:2px solid var(--brass)}
+#tiles,#btiles,#sertiles,#stiles{display:none!important}
+.up{color:var(--vio)}.down{color:var(--acc)}.cols i{background:var(--blue)}.cols .on i{background:var(--brass)}

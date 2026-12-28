@@ -1,6 +1,6 @@
 // Make the diary yours: name, title, photo, motto, colour and where it opens. Saved with your settings and backup.
 const me=()=>({name:"Bruna",title:"Reading diary",motto:"",avatar:"📚",photo:"",colour:"",home:"today",...challenge.me});
-const TABS=[["today","Today"],["training","Training"],["goalstab","Goals"],["books","Books"],["series","Series"],["stats","Stats"]];
+const TABS=[["today","Today"],["training","Journal"],["goalstab","Goals"],["books","Library"],["series","Sagas"],["stats","Insights"]];
 let draftPhoto="",homeDone=false;
 const face=(p,emoji)=>p?`<img class="avatar" src="${esc(p)}" alt="">`:`<span class="avatar">${esc(emoji)}</span>`;
 function applyProfile(){
@@ -21,11 +21,13 @@ function openProfile(){
   <label class="wide">Emoji<select id="pemoji">${["📚","🐉","🌙","🌸","☕","🦋","🔮","🗡️","🕯️","🐈"].map(e=>`<option${e==m.avatar?" selected":""}>${e}</option>`).join("")}</select></label>
   <label class="wide">Photo instead of emoji<input id="pphoto" type="file" accept="image/*"></label>
   <div class="full photorow" id="pprev">${face(m.photo,m.avatar)}<button type="button" id="pnophoto">Remove photo</button></div>
+  <label class="wide">Theme<select id="ptheme">${$("pal").innerHTML}</select></label>
   <label class="wide">Your colour<input id="pcolour" type="color" value="${esc(m.colour||"#8c2f39")}"></label>
   <label class="wide">Open the diary on<select id="phome">${TABS.map(([v,l])=>`<option value="${v}"${v==m.home?" selected":""}>${l}</option>`).join("")}</select></label>
   <label class="wide">Daily goal, in pages<input id="pgoal" type="number" min="1" value="${num(goal)}" required></label>
   <label class="check wide"><input type="checkbox" id="pdefault"${m.colour?"":" checked"}> Use the palette's own colour</label>
   <button class="p full">Save</button></form><div class="s" id="amsg" role="status"></div><div class="quick"><button type="button" data-shut>Cancel</button></div>`);
+  $("ptheme").value=$("pal").value;
 }
 // shrink the picture so it fits comfortably in the browser's storage
 async function smallPhoto(file){
@@ -45,6 +47,6 @@ document.addEventListener("change",async e=>{
 document.addEventListener("submit",async e=>{
   if(e.target.id!="persform")return;e.preventDefault();if(!can("amsg"))return;
   challenge={...challenge,me:{name:$("pname").value.trim(),title:$("ptitle").value.trim()||"Reading diary",motto:$("pmotto").value.trim(),avatar:$("pemoji").value,photo:draftPhoto,colour:$("pdefault").checked?"":$("pcolour").value,home:$("phome").value}};
-  goal=num($("pgoal").value)||goal;
+  goal=num($("pgoal").value)||goal;setPal($("ptheme").value);ls.set("pal",$("ptheme").value);
   try{await store.settings();$("quickdlg").close();render()}catch(x){oops("amsg",x)}
 });
