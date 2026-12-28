@@ -1,5 +1,5 @@
 // Reading challenge and reading goals
-const reads=(y="")=>Object.values(books).flatMap(b=>[...(b.shelf=="read"&&b.dateRead?[{...b,when:b.dateRead}]:[]),...(b.rereads||[]).map(w=>({...b,when:String(w),again:true}))]).filter(r=>r.when.startsWith(y));
+const reads=(y="")=>Object.values(books).flatMap(b=>[...(b.shelf!="to-read"&&b.dateRead?[{...b,when:b.dateRead}]:[]),...(b.rereads||[]).map(w=>({...b,when:String(w),again:true}))]).filter(r=>r.when.startsWith(y));
 const readIn=y=>reads(y).length;
 const total=y=>readIn(y)+num(challenge[y]?.extra);
 function challengeCard(y){

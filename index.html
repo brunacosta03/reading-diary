@@ -6,10 +6,10 @@
 <title>Reading diary</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/base.css?v=19">
-<link rel="stylesheet" href="css/room.css?v=19">
-<link rel="stylesheet" href="css/palettes.css?v=19">
-<link rel="stylesheet" href="css/flair.css?v=19">
+<link rel="stylesheet" href="css/base.css?v=20">
+<link rel="stylesheet" href="css/room.css?v=20">
+<link rel="stylesheet" href="css/palettes.css?v=20">
+<link rel="stylesheet" href="css/flair.css?v=20">
 </head>
 <body>
 <div class="app">
@@ -20,7 +20,7 @@
 <div id="banner" class="banner" hidden></div>
 
 <section id="today">
-<div class="hero"><div class="card"><h2>Now reading</h2><div id="now"></div></div>
+<div class="hero"><div class="card"><h2>Now reading</h2><div id="now"></div><button type="button" class="addbtn" data-addbook>+ Start or add a book</button></div>
 <div class="card"><h2>Today's goal</h2><div id="ring"></div></div></div>
 <div class="cta"><button id="play">▶ Play my year</button><button id="pick">Pick my next read</button></div>
 <div class="card favcard"><h2>♥ Your favourites <small id="favscount"></small></h2><div id="favs"></div></div>
@@ -64,9 +64,7 @@
 <details class="card fold"><summary>Import from Goodreads</summary>
 <p class="s">On a computer, go to goodreads.com: My Books, Import and export, Export Library. Download the CSV and choose it here. You can reimport at any time without duplicating books.</p>
 <input type="file" id="csv" accept=".csv,text/csv"><div class="s" id="imsg" role="status"></div></details>
-<details class="card fold"><summary>Add a book</summary><form id="add" class="form">
-<label class="wide">Title<input id="atitle" required></label><label>Author<input id="aauthor"></label><label>Pages<input id="apages" type="number" min="1"></label>
-<button class="p full">Add book</button></form></details>
+<button type="button" class="addbtn" data-addbook>+ Add a book</button>
 <div class="card"><h2>Bookshelf</h2><div class="form"><label class="wide">Search<input id="q" placeholder="title or author"></label>
 <label>Shelf<select id="shelf"><option value="">All</option><option value="currently-reading">Reading</option><option value="to-read">To read</option><option value="read">Read</option></select></label>
 <label>Tag<select id="tagfilter"><option value="">Any tag</option></select></label></div><div id="list" class="shelfgrid"></div></div>
@@ -108,28 +106,30 @@
 </section>
 </main>
 </div>
+<dialog id="quickdlg"></dialog>
 <dialog id="dlg"></dialog><dialog id="sdlg"></dialog><div id="tip" hidden></div><dialog id="story"></dialog>
-<script src="js/utils.js?v=19"></script>
-<script src="js/storage.js?v=19"></script>
-<script src="js/components.js?v=19"></script>
-<script src="js/tags.js?v=19"></script>
-<script src="js/covers.js?v=19"></script>
-<script src="js/flair.js?v=19"></script>
-<script src="js/render.js?v=19"></script>
-<script src="js/pace.js?v=19"></script>
-<script src="js/calendar.js?v=19"></script>
-<script src="js/series.js?v=19"></script>
-<script src="js/yoy.js?v=19"></script>
-<script src="js/recap.js?v=19"></script>
-<script src="js/goals.js?v=19"></script>
-<script src="js/sessions.js?v=19"></script>
-<script src="js/edit-session.js?v=19"></script>
-<script src="js/goodreads.js?v=19"></script>
-<script src="js/settings.js?v=19"></script>
-<script src="js/book-card.js?v=19"></script>
-<script src="js/demo.js?v=19"></script>
-<script src="js/shelf.js?v=19"></script>
-<script src="js/story.js?v=19"></script>
-<script src="js/main.js?v=19"></script>
+<script src="js/utils.js?v=20"></script>
+<script src="js/storage.js?v=20"></script>
+<script src="js/components.js?v=20"></script>
+<script src="js/tags.js?v=20"></script>
+<script src="js/covers.js?v=20"></script>
+<script src="js/flair.js?v=20"></script>
+<script src="js/render.js?v=20"></script>
+<script src="js/pace.js?v=20"></script>
+<script src="js/calendar.js?v=20"></script>
+<script src="js/series.js?v=20"></script>
+<script src="js/yoy.js?v=20"></script>
+<script src="js/recap.js?v=20"></script>
+<script src="js/goals.js?v=20"></script>
+<script src="js/add-finish.js?v=20"></script>
+<script src="js/sessions.js?v=20"></script>
+<script src="js/edit-session.js?v=20"></script>
+<script src="js/goodreads.js?v=20"></script>
+<script src="js/settings.js?v=20"></script>
+<script src="js/book-card.js?v=20"></script>
+<script src="js/demo.js?v=20"></script>
+<script src="js/shelf.js?v=20"></script>
+<script src="js/story.js?v=20"></script>
+<script src="js/main.js?v=20"></script>
 </body>
 </html>

@@ -94,3 +94,5 @@
 .favchips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 18px 0}.favchips span{width:100%;font-weight:600;font-size:14px}
 .favchips button{font-size:13px;padding:4px 12px;border-radius:99px}.favchips button[aria-pressed=true]{background:var(--sc);border-color:var(--brass);color:#fff8ea;font-weight:600}.favchips button[aria-pressed=true]::before{content:"♥ "}
 .goal .vin{font:inherit;color:var(--ink)}.fixreset{margin-top:6px;font-size:12px;padding:3px 10px;border-radius:99px}
+.addbtn{width:100%;margin:12px 0;font-weight:600;border:2px dashed var(--acc)}
+#quickdlg{width:min(520px,92vw)}#quickdlg h3{margin:0 0 14px}#quickdlg .form .form{margin:0}#quickdlg [hidden]{display:none}#quickdlg .check{display:flex;gap:8px;align-items:center}#quickdlg .check input{width:auto}

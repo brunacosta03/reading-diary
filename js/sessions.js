@@ -9,7 +9,7 @@ $("log").onsubmit=async e=>{e.preventDefault();if(!can("msg"))return;const b=boo
  if(b.pages&&to>b.pages){$("msg").textContent=`This book has ${b.pages} pages.`;return}
  $("save").disabled=true;
  try{const date=$("fdate").value;await store.put("sessions",uid(),{book:b.id,title:b.title,date,from,to,pages:to-from,minutes:num($("fmin").value),note:$("fnote").value.trim(),at:Date.now()});
-  const done=b.pages&&to>=b.pages;await store.put("books",b.id,{...b,current:to,...(!b.started&&b.shelf!="read"?{started:date}:{}),shelf:done?"read":"currently-reading",dateRead:done?date:b.dateRead||""});
+  const done=b.pages&&to>=b.pages;await store.put("books",b.id,{...b,current:to,...(!b.started&&b.shelf!="read"?{started:date}:{}),shelf:"currently-reading",...(done?finishPatch(b,date):{})});
   $("msg").textContent=done?"Book finished!":`Saved: ${to-from} pages.`;for(const i of ["fmin","fto","fnote"])$(i).value="";$("ffrom").value=to;render()
   if(done&&b.shelf!="read"){openId=b.id;drawBook();$("dlg").showModal();$("dmsg").textContent="Book finished! How many stars?"}}
  catch(x){oops("msg",x)}$("save").disabled=false};
@@ -22,9 +22,7 @@ document.addEventListener("click",async e=>{const b=e.target,id=b.dataset.del;if
  if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Confirm?";setTimeout(()=>{delete b.dataset.sure;b.textContent="Delete"},4000);return}
  const s=sessions[id],bk=s&&books[s.book];try{await store.del("sessions",id);if(bk&&bk.current==s.to)await store.put("books",bk.id,{...bk,current:s.from});render()}catch(x){oops("msg",x)}});
 document.addEventListener("change",async e=>{const id=e.target.dataset?.move;if(!id||!ready)return;const b=books[id],shelf=e.target.value;e.target.blur();
- try{await store.put("books",id,{...b,shelf,dateRead:shelf=="read"?b.dateRead||iso(new Date()):b.dateRead||""});render()}catch(x){oops("imsg",x)}});
-$("add").onsubmit=async e=>{e.preventDefault();if(!can("imsg"))return;const id="m"+uid();
- try{await store.put("books",id,{id,title:$("atitle").value.trim()||"Untitled",author:$("aauthor").value.trim(),pages:num($("apages").value),shelf:"currently-reading",current:0,rating:0,dateRead:""});e.target.reset();$("imsg").textContent="Book added.";render()}catch(x){oops("imsg",x)}};
+ try{await store.put("books",id,{...b,shelf,local:true,...(shelf=="read"&&b.shelf!="read"?finishPatch(b,iso(new Date())):{})});render()}catch(x){oops("imsg",x)}});
 $("syear").onchange=$("ryear").onchange=e=>{e.target.blur();render()};
 $("q").oninput=$("shelf").onchange=render;
 $("tagfilter").onchange=e=>{e.target.blur();render()};
@@ -36,6 +34,6 @@ $("apform").onsubmit=async e=>{e.preventDefault();if(!can("apmsg"))return;
  const from=move&&b.shelf!="read"?num(b.current):0,to=b.pages?Math.min(b.pages,from+n):from+n;
  if(to<=from){$("apmsg").textContent=`This book is already at its last page. Untick the bookmark box to add the pages.`;return}
  try{await store.put("sessions",uid(),{book:b.id,title:b.title,date,from,to,pages:to-from,minutes:0,note:"",at:Date.now()});
-  if(move&&b.shelf!="read"){const done=b.pages&&to>=b.pages;await store.put("books",b.id,{...b,current:to,shelf:done?"read":"currently-reading",dateRead:done?date:b.dateRead||""})}
+  if(move&&b.shelf!="read"){const done=b.pages&&to>=b.pages;await store.put("books",b.id,{...b,current:to,shelf:"currently-reading",...(done?finishPatch(b,date):{})})}
   $("appages").value="";render();$("apmsg").textContent=`Added ${to-from} pages to ${new Date(date+"T12:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"})}.`}
  catch(x){oops("apmsg",x)}};
