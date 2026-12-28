@@ -10,8 +10,12 @@ const plate=(label,value,note,i)=>`<div class="feat plain" style="--sc:var(--c${
 
 function flair(S,B){
   const year=String(new Date().getFullYear()),done=reads(year).sort((a,b)=>b.when.localeCompare(a.when)),read=B.filter(b=>b.shelf=="read");
-  flairToday(S,B);flairGoals(S,done);flairBooks(B);flairStats(read);flairRecap();flairSessions(S);
+  flairFavs();flairToday(S,B);flairGoals(S,done);flairBooks(B);flairStats(read);flairRecap();flairSessions(S);
   document.querySelectorAll("#feed [data-edit]").forEach(el=>{const s=sessions[el.dataset.edit],b=s&&books[s.book];if(b)el.closest(".row").style.setProperty("--sc",bookColour(b))});
+}
+function flairFavs(){
+  const L=favourites(),html=L.length?`<div class="ledge">${L.map(mini).join("")}</div>`:`<p class="s">No favourites yet. Import a fresh Goodreads CSV and your favorites shelf comes with it, or open a book and press the heart.</p>`;
+  for(const id of ["favs","favs2"]){$(id).innerHTML=html;$(id+"count").textContent=L.length?`${L.length} ${L.length==1?"book":"books"}`:""}
 }
 function flairToday(S,B){
   const reading=B.filter(b=>b.shelf=="currently-reading"),lastAt=b=>Math.max(0,...S.filter(s=>s.book==b.id).map(s=>s.at)),cur=reading.sort((a,b)=>lastAt(b)-lastAt(a))[0],hero=$("now").closest(".card");
@@ -35,7 +39,7 @@ function flairGoals(S,done){
 }
 function flairBooks(B){
   const count=f=>B.filter(f).length;
-  $("btiles").innerHTML=tile(count(b=>b.shelf=="currently-reading"),"on the nightstand")+tile(count(b=>b.shelf=="to-read"),"waiting to be read")+tile(count(b=>b.shelf=="read"),"finished")+tile(count(b=>rat(b.rating)==5),"five star loves");
+  $("btiles").innerHTML=tile(count(b=>b.shelf=="currently-reading"),"on the nightstand")+tile(count(b=>b.shelf=="to-read"),"waiting to be read")+tile(count(b=>b.shelf=="read"),"finished")+tile(count(isFav),"favourites");
   document.querySelectorAll("#list .book").forEach(el=>{const b=books[el.dataset.open];if(b)el.style.setProperty("--sc",bookColour(b))});
 }
 function flairStats(read){

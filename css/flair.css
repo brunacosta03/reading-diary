@@ -81,3 +81,10 @@
 /* recap banners keep the same deep colour in both lamps */
 .card.big{background:var(--c1);border-color:var(--c1);color:#fff8ea}.card.big select{background:#fff8ea;color:#2a1b10}
 #story .arc{margin-bottom:28px}
+
+/* favourites */
+.favcard{--sc:var(--c1)!important;border:2px solid var(--brass);background:linear-gradient(color-mix(in srgb,var(--c1) 12%,var(--card)),var(--card))}
+.favcard .ledge .mini{width:104px}.favcard .mini .cover{box-shadow:0 0 0 2px var(--brass),0 10px 18px -8px rgb(0 0 0/.5)}
+.cover .heart{position:absolute;right:4px;bottom:4px;z-index:2;width:22px;height:22px;display:grid;place-items:center;border-radius:99px;background:#fff8ea;color:#b3243b;font:400 13px/1 var(--body);box-shadow:0 2px 6px rgb(0 0 0/.35)}
+.favbtn{margin-top:14px;width:100%;font-weight:600}.favbtn[aria-pressed=true]{background:var(--c1);border-color:var(--c1);color:#fff8ea}
+@media(max-width:640px){.favcard .ledge .mini{width:33.3%}}

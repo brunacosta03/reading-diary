@@ -1,6 +1,6 @@
 // Book covers, charts and rings
 const hue=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%997;return `var(--c${h%5+1})`};
-const spine=(b,full)=>`<span class="cover" data-cover="${esc(b.id)}" style="background:${hue(b.title)}" aria-hidden="true"><b>${esc(full?b.title:b.title[0])}</b>${coverFor(b)}</span>`;
+const spine=(b,full)=>`<span class="cover" data-cover="${esc(b.id)}" style="background:${hue(b.title)}" aria-hidden="true"><b>${esc(full?b.title:b.title[0])}</b>${coverFor(b)}${isFav(books[b.id])?'<i class="heart">♥</i>':""}</span>`;
 const stars=r=>`<span class="sr" style="--r:${rat(r)}" role="img" aria-label="${rat(r)} stars">★★★★★</span>`;
 function bars(data,line,label,color="var(--acc)"){const W=innerWidth<640?340:960,H=170,max=Math.max(1,line||0,...data.map(d=>d.v)),w=W/data.length,y=v=>145-v/max*125;
  const every=Math.ceil(data.length/10);
