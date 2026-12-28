@@ -1,20 +1,22 @@
 // Series, read from titles like "Heir of Fire (Throne of Glass, #3)"
 const seriesOf=t=>{const m=String(t).match(/\(([^()]+?),?\s+#(\d+(?:\.\d+)?)([^()]*)\)\s*$/);return m?{name:m[1].trim(),no:+m[2],label:m[2]+(m[3].match(/^-[\d.]+/)||[""])[0]}:null};
+// "Prison Healer" and "The Prison Healer" are the same series
+const seriesKey=n=>String(n).toLowerCase().replace(/^(the|a|an)\s+/,"").replace(/\s+(series|trilogy|duology|saga)$/,"").replace(/[^\p{L}\p{N}*]+/gu," ").trim();
 function allSeries(){
   const o={};
-  Object.values(books).forEach(b=>{const s=seriesOf(b.title);if(s)(o[s.name]=o[s.name]||[]).push({...b,no:s.no,label:s.label})});
-  return Object.entries(o).map(([name,L])=>{
+  Object.values(books).forEach(b=>{const s=seriesOf(b.title);if(!s)return;const g=(o[seriesKey(s.name)]=o[seriesKey(s.name)]||{name:s.name,L:[]});if(s.name.length>g.name.length)g.name=s.name;g.L.push({...b,no:s.no,label:s.label})});
+  return Object.entries(o).map(([key,{name,L}])=>{
     L.sort((a,b)=>a.no-b.no);
     const read=L.filter(b=>b.shelf=="read").length,now=L.find(b=>b.shelf=="currently-reading"),next=L.find(b=>b.shelf=="to-read");
     // whole-number volumes below the highest one that are not in the library
     const have=new Set(L.map(b=>Math.floor(b.no))),gaps=[];for(let n=1;n<Math.floor(L[L.length-1].no);n++)if(!have.has(n))gaps.push(n);
     const state=now?"reading":read==L.length?"done":read?"started":"waiting";
-    return {name,L,read,now,next,gaps,state};
+    return {key,name,L,read,now,next,gaps,state};
   });
 }
 // each series keeps its own colour, picked from its name
 const SERIES_COLOURS=["#8c2f39","#2f5d4a","#2d4a6b","#7a4a12","#5b3a68","#1f5c66","#8a3b1f","#43427a","#7d2a5a","#4d5a23"];
-const seriesColour=n=>SERIES_COLOURS[[...n].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)%SERIES_COLOURS.length];
+const seriesColour=n=>SERIES_COLOURS[[...seriesKey(n)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)%SERIES_COLOURS.length];
 const shortTitle=t=>t.replace(/\s*\([^()]*\)\s*$/,"");
 let serFilter="all",serSort="size";
 function seriesDetails(s){
@@ -22,12 +24,16 @@ function seriesDetails(s){
     pages=read.reduce((n,b)=>n+num(b.pages)*(1+(b.rereads||[]).length),0),
     dates=s.L.flatMap(b=>[b.shelf=="read"?b.dateRead:"",...(b.rereads||[])]).filter(Boolean).map(String).sort(),
     avg=rated.length?rated.reduce((n,b)=>n+rat(b.rating),0)/rated.length:0,
-    best=rated.length>1?[...rated].sort((a,b)=>rat(b.rating)-rat(a.rating))[0]:null,
     rereads=s.L.reduce((n,b)=>n+(b.rereads||[]).length,0);
   const authors={};s.L.forEach(b=>authors[b.author]=(authors[b.author]||0)+1);
-  return {...s,pages,avg,best,rereads,first:dates[0]||"",last:dates[dates.length-1]||"",author:Object.keys(authors).sort((a,b)=>authors[b]-authors[a])[0]||""};
+  return {...s,pages,avg,rereads,first:dates[0]||"",last:dates[dates.length-1]||"",author:Object.keys(authors).sort((a,b)=>authors[b]-authors[a])[0]||""};
 }
 const monthYear=d=>d?new Date(d.slice(0,7)+"-15").toLocaleDateString("en-GB",{month:"short",year:"numeric"}):"";
+// favourites are always your own choice, never guessed from ratings
+const favPick=(label,list,chosen,attr)=>list.length?`<label class="favpick${list.some(b=>b.id==chosen)?" on":""}">♥ ${label}<select ${attr}><option value="">Choose one</option>${list.map(b=>`<option value="${esc(b.id)}"${b.id==chosen?" selected":""}>${esc(shortTitle(b.title))}</option>`).join("")}</select></label>`:"";
+document.addEventListener("change",async e=>{const d=e.target.dataset||{},kind="serfav" in d?"seriesFav":"yearfav" in d?"yearFav":"";if(!kind||!ready)return;
+ const key=d.serfav??d.yearfav,value=e.target.value;e.target.blur();
+ challenge={...challenge,[kind]:{...challenge[kind],[key]:value}};try{await store.settings()}catch(x){banner("Could not save your favourite.")}render()});
 function seriesCard(s){
   const vols=[...s.L.map(b=>({no:b.no,html:`<button class="v ${b.shelf}" data-open="${esc(b.id)}" data-tip="${esc(shortTitle(b.title))}" aria-label="${esc(b.title)}">${spine({...b,title:shortTitle(b.title)},true)}<small>${esc(b.label)}${rat(b.rating)?stars(b.rating)+`<b>${rat(b.rating)}</b>`:""}</small></button>`})),
     ...s.gaps.map(n=>({no:n,html:`<span class="v gap" data-tip="Volume ${n} is not in your library"><span class="cover"><b>?</b></span><small>${n}</small></span>`}))].sort((a,b)=>a.no-b.no).map(c=>c.html).join("");
@@ -41,7 +47,7 @@ function seriesCard(s){
     <div class="vols">${vols}</div>
     <div class="prog"><div class="bar"><i style="width:${s.read/s.L.length*100}%"></i></div><span>${s.read} of ${s.L.length} read</span></div>
     ${facts?`<dl>${facts}</dl>`:""}
-    ${s.best?`<p class="fav">Your favourite: <b>${esc(shortTitle(s.best.title))}</b></p>`:""}
+    ${s.L.length>1?favPick("Your favourite",s.L.filter(b=>b.shelf!="to-read"),challenge.seriesFav?.[s.key],`data-serfav="${esc(s.key)}"`):""}
     ${next?`<p class="next">${esc(next)}</p>`:""}
   </article>`;
 }

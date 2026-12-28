@@ -67,7 +67,8 @@ function flairRecap(){
   const sized=done.filter(b=>b.pages>0).sort((a,b)=>a.pages-b.pages),au={},months={};
   done.forEach(b=>{if(b.author)au[b.author]=(au[b.author]||0)+1;const m=+b.when.slice(5,7)-1;if(m>=0)months[m]=(months[m]||0)+1});
   const top=Object.entries(au).sort((a,b)=>b[1]-a[1])[0],busy=Object.entries(months).sort((a,b)=>b[1]-a[1])[0],big=sized[sized.length-1],small=sized[0],first=done[0],last=done[done.length-1];
-  $("rhigh").innerHTML=feature("Your favourite",best[0]&&rat(best[0].rating)?best[0]:null,best[0]&&best[0].author,best[0]&&best[0].rating)
+  const chosen=best.find(b=>b.id==challenge.yearFav?.[y]);
+  $("rhigh").innerHTML=(chosen?feature("Your favourite of the year",chosen,chosen.author,chosen.rating):"")+`<div class="feat pick">${favPick(chosen?"Change your pick":"Your favourite of the year",[...best].sort((a,b)=>a.title.localeCompare(b.title)),chosen?.id,`data-yearfav="${esc(y)}"`)}</div>`
     +feature("The doorstopper",big,big&&`${fmt(big.pages)} pages`)+feature("The quick one",small,small&&`${fmt(small.pages)} pages`)
     +feature("Opened the year",first,first&&dayLabel(first.when,false))+feature("Latest finish",last,last&&dayLabel(last.when,false))
     +(top&&top[1]>1?plate("Author of the year",top[0],`${top[1]} books`,2):"")+(busy?plate("Busiest month",monthName(+busy[0]),`${busy[1]} finished`,3):"")
