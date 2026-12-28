@@ -7,8 +7,8 @@ function drawBook(){const b=books[openId];if(!b){$("dlg").close();return}
  ${tagPicker(b)}
  ${coverPicker(b)}
  <p class="s">${S.length} ${S.length==1?"session":"sessions"}, ${fmt(S.reduce((a,s)=>a+s.pages,0))} pages, ${fmt(S.reduce((a,s)=>a+(s.minutes||0),0))} minutes logged${perHour(S.filter(s=>s.minutes>0&&s.pages>0))?`. Your pace on this book: ${fmt(perHour(S.filter(s=>s.minutes>0&&s.pages>0)))} pages/h`:""}</p>
- <label style="margin-top:8px">Read it again? Add the month<input type="month" data-reread></label>
- <div class="quick">${(b.rereads||[]).map((w,i)=>`<button data-unread="${i}">Reread ${esc(w)} ✕</button>`).join("")}</div>
+ <label style="margin-top:8px">Read it again? Add the day you finished<input type="date" data-reread></label>
+ ${(b.rereads||[]).map((w,i)=>`<div class="reread"><label>Reread ${i+1}${w.length==10?"":" · "+esc(w)+", pick the day"}<input type="date" data-rereadday="${i}" value="${w.length==10?esc(w):""}"></label><button type="button" data-unread="${i}" aria-label="Remove reread ${i+1}">✕</button></div>`).join("")}
  <div class="quick"><button class="p" data-quick="0" data-id="${esc(b.id)}">Log a session</button><button data-close>Close</button></div>`}
 const patch=async p=>{const b=books[openId];if(!b||!ready)return;try{await store.put("books",b.id,{...b,...p});render()}catch(x){oops("msg",x)}};
 document.addEventListener("click",e=>{const t=e.target.closest("[data-open],[data-quick],[data-close],[data-day],[data-unread]");if(!t)return;const d=t.dataset;
@@ -30,5 +30,7 @@ document.addEventListener("input",e=>{if(!("rate" in (e.target.dataset||{})))ret
 document.addEventListener("change",e=>{if("rate" in (e.target.dataset||{}))patch({rating:rat(e.target.value)});
  if("pages" in (e.target.dataset||{}))patch({pages:num(e.target.value)});
  if("current" in (e.target.dataset||{})){const b=books[openId],v=num(e.target.value);patch({current:b.pages?Math.min(v,b.pages):v})}
- if("reread" in (e.target.dataset||{})&&/^\d{4}-\d{2}$/.test(e.target.value))patch({rereads:[...(books[openId].rereads||[]),e.target.value]})});
+ const v=e.target.value,full=/^\d{4}-\d{2}-\d{2}$/.test(v)&&v>="1900",d=e.target.dataset||{};
+ if("reread" in d&&full)patch({rereads:[...(books[openId].rereads||[]),v]});
+ if("rereadday" in d&&full)patch({rereads:books[openId].rereads.map((w,i)=>i==+d.rereadday?v:w)})});
 document.addEventListener("pointermove",e=>{const t=e.target.closest?.("[data-tip]"),tip=$("tip");if(!t){tip.hidden=true;return}tip.textContent=t.dataset.tip;tip.hidden=false;tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=(e.clientY-36)+"px"});

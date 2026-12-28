@@ -41,14 +41,14 @@ function drawCalendar(){
   const count=all.filter(active).length;
   if($("heat").querySelector("details[open]")&&$("heat").contains(document.activeElement)&&document.activeElement.type=="date")return;
   const end=calYear==today.slice(0,4)?today:calYear+"-12-31";
-  const books_=all.reduce((n,d)=>n+(done[d]||[]).length,0);
+  const books_=reads(calYear).length,undated=books_-all.reduce((n,d)=>n+(done[d]||[]).length,0);
   const key=[["best","Best streak"],["read","Days read"],["fin","Finished a book"],["none","No reading"]].map(k=>`<span><i class="c-${k[0]}"></i>${k[1]}</span>`).join("");
   $("heat").innerHTML=`<div class="calgrid"><div class="calside">
      <select id="calyear" aria-label="Calendar year">${years.map(y=>`<option${y==calYear?" selected":""}>${y}</option>`).join("")}</select>
      <div class="calstats">
        <div><div class="n">${count}</div><div class="s">${count==1?"day":"days"} read ${calYear==today.slice(0,4)?"so far":"in "+calYear}</div></div>
        <div><div class="n">${inBest.size}</div><div class="s">days in your best streak</div></div>
-       <div><div class="n">${books_}</div><div class="s">books finished with a date</div></div>
+       <div><div class="n">${books_}</div><div class="s">books finished${undated>0?`, ${undated} without a day`:""}</div></div>
      </div>
      <div class="legend">${key}</div>
    </div><div class="calmain">
