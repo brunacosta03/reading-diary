@@ -49,3 +49,11 @@ h2{font-family:"Fraunces",serif;font-style:italic;font-weight:600;font-size:23px
 .face .cover{width:66px;border-radius:2px 4px 0 0}.face .cover b{font-size:10px}
 .face:hover,.face:focus-visible{transform:translateY(-8px)}
 .face.again::before{content:"";position:absolute;z-index:2;top:0;right:5px;width:9px;height:24px;background:var(--brass);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+/* consistency pass */
+.card.big{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.au .bar{height:7px;border-radius:4px}.au .bar i{border-radius:4px}
+input[type=file]{padding:6px}
+input::file-selector-button{font:inherit;margin-right:12px;padding:6px 14px;border:0;border-radius:8px;background:var(--acc);color:var(--on);cursor:pointer}
+dialog h3{font:italic 600 22px "Fraunces",serif}
+#rbooks{max-height:560px;overflow-y:auto}

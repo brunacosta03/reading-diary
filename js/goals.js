@@ -16,7 +16,7 @@ const goalOf=k=>{const y=String(new Date().getFullYear());return k=="books"&&per
 const stack=(p,color)=>{const n=Math.round(Math.min(1,p)*8);return `<svg viewBox="0 0 120 112" aria-hidden="true">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${[14,22,10,18,26,12,20,16][i]}" y="${98-i*13}" width="${[92,80,96,86,72,94,82,88][i]}" height="11" rx="3" fill="${i<n?color:"var(--line)"}"/>`).join("")}</svg>`};
 function drawGoals(){
  if($("goals").contains(document.activeElement))return;
- const now=new Date(),y=String(now.getFullYear()),dow=(now.getDay()+6)%7,week=[...Array(dow+1)].map((_,k)=>iso(ago(k)));
+ const now=new Date(),y=String(now.getFullYear()),dow=now.getDay(),week=[...Array(dow+1)].map((_,k)=>iso(ago(k)));
  const list=period=="year"?reads(y):period=="month"?reads(iso(now).slice(0,7)):reads().filter(r=>week.includes(r.when));
  const logged=Object.values(sessions).filter(s=>week.includes(s.date)).reduce((a,s)=>a+s.pages,0);
  const items=[["books",period=="year"?total(y):list.length,"Books finished","var(--acc)"],["pages",period=="week"?logged:list.reduce((a,r)=>a+(r.pages||0),0),period=="week"?"Pages logged":"Pages in finished books","var(--vio)"]];
