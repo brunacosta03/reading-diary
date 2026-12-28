@@ -62,10 +62,19 @@ dialog h3{font:italic 600 22px "Fraunces",serif}
 .chips button{border-radius:99px;padding:4px 12px;font-size:14px}.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
 .chips input{width:130px;border-radius:99px;padding:4px 12px;font-size:14px}
 /* reading calendar */
-.calhead{display:flex;justify-content:space-between;align-items:flex-start;max-width:520px;margin:0 auto 14px}.calhead .n{color:var(--acc);font-size:44px}.calhead select{width:auto}
-svg.cal{max-width:520px;margin:0 auto}
+.calgrid{display:flex;flex-wrap:wrap;gap:18px 26px}
+.calside{flex:1 1 150px;display:flex;flex-direction:column;gap:18px}.calmain{flex:5 1 420px;min-width:0}
+.calstats{display:flex;flex-wrap:wrap;gap:14px}.calstats>div{flex:1 1 110px;border-left:6px solid var(--acc);padding-left:10px}.calstats>div:nth-child(3){border-left-color:var(--blue)}
+.calstats .n{font-size:36px}.calside .legend{flex-direction:column;align-items:flex-start;gap:6px;margin:0}
+.calmain #dayinfo{margin-top:8px}
+svg.cal{width:100%}
 .cal .c-best{fill:var(--acc)}.cal .c-read{fill:var(--h2)}.cal .c-fin{fill:var(--blue)}.cal .c-none{fill:var(--h0)}.cal .c-next{fill:var(--h0);opacity:.45}
 .legend i.c-best{background:var(--acc)}.legend i.c-read{background:var(--h2)}.legend i.c-fin{background:var(--blue)}.legend i.c-none{background:var(--h0)}
 .form.dates{margin-top:12px}
 .rate .sr{cursor:pointer}
-.mark{max-width:520px;margin:12px auto 0}.mark summary{cursor:pointer;text-align:center;color:var(--acc);font-weight:600;font-size:14px}.mark .form{margin-top:12px}
+.mark{margin-top:10px}.mark summary{cursor:pointer;text-align:center;color:var(--acc);font-weight:600;font-size:14px}.mark .form{margin-top:12px}
+@media(max-width:600px){.calside .legend{flex-direction:row;justify-content:flex-start}}
+/* pace */
+.pacetop,.prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.pacetop>div{border-left:6px solid var(--blue);padding-left:10px}
+.trend{font-weight:600;color:var(--acc);margin:12px 0 4px}#pace h3{font:italic 600 18px "Fraunces",serif;margin:16px 0 8px}
+.pr{border:1px dashed var(--vio);border-radius:6px;padding:10px 12px}.pr b{font:600 24px "Fraunces",serif}

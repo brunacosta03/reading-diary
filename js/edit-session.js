@@ -4,7 +4,7 @@ function openSession(id){
   const s=sessions[id];if(!s)return;editId=id;
   const field=(label,name,type,value,extra="")=>`<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" ${extra}></label>`;
   $("sdlg").innerHTML=`<h3>Edit session</h3><p class="s">${esc((books[s.book]||s).title)}</p><form class="form" id="sform">
-  ${field("Date","date","date",s.date,"required")}<span></span>
+  <label class="full">Date<input name="date" type="date" value="${esc(s.date)}" required></label>
   ${field("From page","from","number",num(s.from),'min="0" required')}${field("To page","to","number",num(s.to),'min="1" required')}
   ${field("Hours","hours","number",Math.floor(num(s.minutes)/60),'min="0"')}${field("Minutes","mins","number",num(s.minutes)%60,'min="0"')}
   <label class="wide">Note<input name="note" maxlength="300" value="${esc(s.note)}"></label>

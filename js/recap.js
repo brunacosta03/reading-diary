@@ -38,7 +38,7 @@ function sessionRecap(S){
  for(const d of days){const t=Date.parse(d+"T12:00Z");run=prev!==null&&Math.round((t-prev)/864e5)==1?run+1:1;prev=t;best=Math.max(best,run)}
  const logged=Y.reduce((a,s)=>a+s.pages,0), mins=Y.reduce((a,s)=>a+(s.minutes||0),0);
  $("sbig").innerHTML=`<div class="n">${fmt(logged)}</div><div>${Y.length?`pages logged in ${y}`:`pages logged in ${y}. Your sessions will show up here as you log them.`}</div>`;
- $("sestiles").innerHTML=tile(Y.length,"sessions")+tile(days.length,"days with reading")+tile(best,"longest streak (days)")+tile(fmt(days.length?logged/days.length:0),"pages per reading day")+(mins?tile((mins/60).toFixed(1),"hours timed"):"");
+ $("sestiles").innerHTML=tile(Y.length,"sessions")+tile(days.length,"days with reading")+tile(best,"longest streak (days)")+tile(fmt(days.length?logged/days.length:0),"pages per reading day")+(mins?tile((mins/60).toFixed(1),"hours timed")+tile(fmt(perHour(Y.filter(s=>s.minutes>0&&s.pages>0))),"pages per hour"):"");
  const M=[...Array(12)].map((_,k)=>({t:monthName(k),l:monthName(k),v:Y.filter(s=>+s.date.slice(5,7)==k+1).reduce((a,s)=>a+s.pages,0)}));
  $("smonths").innerHTML=bars(M,0,"Pages logged each month","var(--blue)");
  const H=[],long=Y.slice().sort((a,b)=>b.pages-a.pages)[0],bd=days.reduce((a,d)=>!a||day[d]>day[a]?d:a,null);

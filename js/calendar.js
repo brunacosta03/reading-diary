@@ -31,20 +31,30 @@ function drawCalendar(){
     const len=new Date(+calYear,m+1,0).getDate(),half=Math.floor(len/2);
     for(let n=1;n<=len;n++){
       const d=`${calYear}-${String(m+1).padStart(2,"0")}-${String(n).padStart(2,"0")}`,second=n>half;
-      const x=(m*2+(second?1:0))*15,y=(15-(second?n-half-1:n-1))*15;
+      const x=(m*2+(second?1:0))*20,y=(15-(second?n-half-1:n-1))*15;
       const kind=done[d]?"fin":inBest.has(d)?"best":pages[d]>0||span[d]||marked.has(d)?"read":d>today?"next":"none";
       const tip=new Date(d+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"})+(pages[d]?`: ${pages[d]} pages`:"")+(done[d]?` · finished ${done[d].join(", ")}`:span[d]?` · reading ${span[d].join(", ")}`:"");
-      cells+=`<rect class="c-${kind}" x="${x}" y="${y}" width="12" height="12" rx="2.5" data-day="${d}" data-tip="${esc(tip)}"/>`;
+      cells+=`<rect class="c-${kind}" x="${x}" y="${y}" width="17" height="12" rx="3" data-day="${d}" data-tip="${esc(tip)}"/>`;
     }
-    cells+=`<text x="${m*30+13}" y="254" text-anchor="middle">${"JFMAMJJASOND"[m]}</text>`;
+    cells+=`<text x="${m*40+18.5}" y="254" text-anchor="middle">${"JFMAMJJASOND"[m]}</text>`;
   }
   const count=all.filter(active).length;
   if($("heat").querySelector("details[open]")&&$("heat").contains(document.activeElement)&&document.activeElement.type=="date")return;
   const end=calYear==today.slice(0,4)?today:calYear+"-12-31";
-  $("heat").innerHTML=`<div class="calhead"><div><div class="s">You've read</div><div class="n">${count} ${count==1?"day":"days"}</div><div class="s">${calYear==today.slice(0,4)?"so far this year":"in "+calYear}</div></div>
-   <select id="calyear" aria-label="Calendar year">${years.map(y=>`<option${y==calYear?" selected":""}>${y}</option>`).join("")}</select></div>
-   <svg class="cal" viewBox="0 0 357 258" role="img" aria-label="Reading calendar for ${calYear}">${cells}</svg>
-   <details class="mark"><summary>Add days you read</summary><div class="form"><label class="wide">From<input type="date" id="mfrom" value="${calYear}-01-01"></label><label class="wide">To<input type="date" id="mto" value="${end}"></label><button type="button" class="p wide" data-mark="yes">Mark as read</button><button type="button" class="wide" data-mark="no">Remove marks</button></div><div class="s" id="mmsg" role="status"></div></details>`;
-  $("legend").innerHTML=[["best",`Best streak${inBest.size?` (${inBest.size} days)`:""}`],["read","Days read"],["fin","Finished a book"],["none","No reading"]].map(k=>`<span><i class="c-${k[0]}"></i>${k[1]}</span>`).join("");
+  const books_=all.reduce((n,d)=>n+(done[d]||[]).length,0);
+  const key=[["best","Best streak"],["read","Days read"],["fin","Finished a book"],["none","No reading"]].map(k=>`<span><i class="c-${k[0]}"></i>${k[1]}</span>`).join("");
+  $("heat").innerHTML=`<div class="calgrid"><div class="calside">
+     <select id="calyear" aria-label="Calendar year">${years.map(y=>`<option${y==calYear?" selected":""}>${y}</option>`).join("")}</select>
+     <div class="calstats">
+       <div><div class="n">${count}</div><div class="s">${count==1?"day":"days"} read ${calYear==today.slice(0,4)?"so far":"in "+calYear}</div></div>
+       <div><div class="n">${inBest.size}</div><div class="s">days in your best streak</div></div>
+       <div><div class="n">${books_}</div><div class="s">books finished with a date</div></div>
+     </div>
+     <div class="legend">${key}</div>
+   </div><div class="calmain">
+     <svg class="cal" viewBox="0 0 477 258" role="img" aria-label="Reading calendar for ${calYear}">${cells}</svg>
+     <div class="s" id="dayinfo">Select a square to see that day.</div>
+     <details class="mark"><summary>Add days you read</summary><div class="form"><label class="wide">From<input type="date" id="mfrom" value="${calYear}-01-01"></label><label class="wide">To<input type="date" id="mto" value="${end}"></label><button type="button" class="p wide" data-mark="yes">Mark as read</button><button type="button" class="wide" data-mark="no">Remove marks</button></div><div class="s" id="mmsg" role="status"></div></details>
+   </div></div>`;
 }
 document.addEventListener("change",e=>{if(e.target.id=="calyear"){calYear=e.target.value;drawCalendar()}});
