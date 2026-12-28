@@ -22,6 +22,7 @@ function queue(pause,job){
     const b=list.splice(Math.max(0,i),1)[0];
     if(!b){busy=false;return}
     busy=true;
+    if(coverUrls[b.id]){next();return}
     let wait=pause;
     try{await job(b)}
     catch{
@@ -74,3 +75,10 @@ document.addEventListener("change",async e=>{
   else if("coverurl" in d&&e.target.value){/^https:\/\//.test(e.target.value)?patch({cover:e.target.value}):$("cmsg").textContent="The link must start with https://"}
 });
 document.addEventListener("click",e=>{if("coverclear" in (e.target.dataset||{}))patch({cover:""})});
+
+// covers already found travel with the backup, so another browser does not search again
+const foundCovers=()=>Object.fromEntries(Object.entries(coverUrls).filter(([,u])=>u));
+function restoreCovers(saved){
+  for(const [id,url] of Object.entries(saved||{}))if(/^[a-z0-9]+$/i.test(id)&&/^https:\/\//.test(url)){coverUrls[id]=url;coverPending.delete(id)}
+  ls.set("covers2",coverUrls);coverStatus();
+}
