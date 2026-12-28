@@ -2,7 +2,7 @@
 function render(){
  const S=Object.entries(sessions).map(([id,s])=>({...s,id})), B=Object.values(books);
  const day={};S.forEach(s=>day[s.date]=(day[s.date]||0)+s.pages);
- let streak=0,i=day[iso(ago(0))]?0:1;while(day[iso(ago(i))]){streak++;i++}
+ const act=activeDays();let streak=0,i=act.has(iso(ago(0)))?0:1;while(act.has(iso(ago(i)))){streak++;i++}
  let week=0;const dow=new Date().getDay();for(let j=0;j<=dow;j++)week+=day[iso(ago(j))]||0;
  const timed=S.filter(s=>s.minutes>0), mins=timed.reduce((a,s)=>a+s.minutes,0), pph=mins?timed.reduce((a,s)=>a+s.pages,0)/mins*60:0;
  const today=day[iso(ago(0))]||0;
@@ -14,7 +14,7 @@ function render(){
  $("daily").innerHTML=bars(last,goal,"Pages per day");
  drawCalendar();
  S.sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
- $("ring").innerHTML=`<div class="ringrow">${ring(today/goal,"Daily goal progress")}<div><div class="n">${today}</div><div class="s">of ${goal} pages today${today>=goal?". Goal reached":""}</div></div></div><div class="week">${[0,1,2,3,4,5,6].map(k=>{const v=k<=dow?day[iso(ago(dow-k))]:0;return `<span><i class="${v?"on":""} ${k==dow?"now2":""}"></i>${"SMTWTFS"[k]}</span>`}).join("")}</div>`;
+ $("ring").innerHTML=`<div class="ringrow">${ring(today/goal,"Daily goal progress")}<div><div class="n">${today}</div><div class="s">of ${goal} pages today${today>=goal?". Goal reached":""}</div></div></div><div class="week">${[0,1,2,3,4,5,6].map(k=>{const v=k<=dow&&act.has(iso(ago(dow-k)));return `<span><i class="${v?"on":""} ${k==dow?"now2":""}"></i>${"SMTWTFS"[k]}</span>`}).join("")}</div>`;
  const reading=B.filter(b=>b.shelf=="currently-reading"),lastAt=b=>Math.max(0,...S.filter(s=>s.book==b.id).map(s=>s.at));reading.sort((a,b)=>lastAt(b)-lastAt(a));const cur=reading[0];
  $("now").innerHTML=cur?`<div class="now">${spine(cur,1)}<div><h3>${esc(cur.title)}</h3><div class="s">${esc(cur.author)}</div><div class="bar"><i style="width:${cur.pages?Math.min(100,num(cur.current)/cur.pages*100):0}%"></i></div><div class="s">page ${num(cur.current)}${cur.pages?` of ${cur.pages}, ${Math.max(0,cur.pages-num(cur.current))} to go`:""}${pph&&cur.pages?`, about ${((cur.pages-num(cur.current))/pph).toFixed(1)} h left`:""}</div><div class="quick">${[10,25,50].map(n=>`<button data-quick="${n}" data-id="${esc(cur.id)}">+${n} pages</button>`).join("")}<button class="p" data-open="${esc(cur.id)}">Open book</button></div></div></div>`:'<p class="s">Nothing on the go. Import your Goodreads library or add a book under Books.</p>';
  $("feed").innerHTML=S.slice(0,feedMax).map(s=>{const b=books[s.book]||{title:s.title||"Book"};return `<div class="row">${spine(b)}<div><b>${esc(b.title)}</b><div>${num(s.pages)} pages${s.minutes?" in "+num(s.minutes)+" min":""}</div><div class="s">${new Date(s.date+"T12:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}${s.note?" · "+esc(s.note):""}</div></div><div class="acts"><button data-edit="${esc(s.id)}">Edit</button><button data-del="${esc(s.id)}">Delete</button></div></div>`}).join("")||'<p class="s">No sessions yet. Add a book under Books and log your first one.</p>';

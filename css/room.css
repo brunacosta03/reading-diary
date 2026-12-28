@@ -68,3 +68,4 @@ svg.cal{max-width:520px;margin:0 auto}
 .legend i.c-best{background:var(--acc)}.legend i.c-read{background:var(--h2)}.legend i.c-fin{background:var(--blue)}.legend i.c-none{background:var(--h0)}
 .form.dates{margin-top:12px}
 .rate .sr{cursor:pointer}
+.mark{max-width:520px;margin:12px auto 0}.mark summary{cursor:pointer;text-align:center;color:var(--acc);font-weight:600;font-size:14px}.mark .form{margin-top:12px}
