@@ -14,6 +14,6 @@ function roomExtras(){
  $("shelfy").textContent=`My ${y} shelf`;
  $("tshelf").innerHTML=shelf(y);
  $("rmonths").innerHTML=shelf($("ryear").value||y);
- const S=Object.values(sessions).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at).slice(0,15);
+ const S=Object.values(sessions).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at).slice(0,feedMax);
  document.querySelectorAll("#feed .row").forEach((row,i)=>{const s=S[i];if(!s)return;const d=new Date(s.date+"T12:00");row.querySelector(".cover")?.remove();row.insertAdjacentHTML("afterbegin",`<div class="stamp">${d.toLocaleDateString("en-GB",{month:"short"})}<b>${d.getDate()}</b></div>`)});
 }

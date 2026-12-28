@@ -10,4 +10,4 @@ function hbars(rows){if(!rows.length)return '<p class="s">No data yet. Import fr
  return rows.map(r=>`<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px"><span>${r[2]||esc(r[0])}</span><span class="s">${r[1]}</span></div><div class="bar"><i style="width:${m?r[1]/m*100:0}%"></i></div></div>`).join("")}
 const tile=(n,s)=>`<div class="card"><div class="n">${n}</div><div class="s">${s}</div></div>`;
 const ring=(p,label)=>`<svg viewBox="0 0 100 100" role="img" aria-label="${label}"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--h0)" stroke-width="11"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--acc)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${Math.min(1,p)*263.9} 264" transform="rotate(-90 50 50)" opacity="${p?1:0}"/><text x="50" y="57" text-anchor="middle" style="font:700 20px var(--disp);fill:var(--ink)">${Math.round(p*100)}%</text></svg>`;
-let range=30,openId=null;
+let range=30,openId=null,feedMax=15;

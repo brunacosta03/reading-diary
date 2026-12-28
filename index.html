@@ -40,7 +40,7 @@
 <div class="card"><div class="head"><h2>Pages per day</h2><div class="seg" id="range"><button data-r="7">7 days</button><button data-r="30" aria-pressed="true">30 days</button><button data-r="90">90 days</button></div></div><div id="daily"></div>
 <label style="max-width:180px;margin-top:8px">Daily goal (pages)<input id="goal" type="number" min="1" value="50"></label></div>
 <div class="card"><h2>The last year</h2><div class="scroll" id="heat"></div><div class="legend" id="legend"></div><div class="s" id="dayinfo">Select a square to see that day.</div></div>
-<div class="card"><h2>Your library card</h2><div id="feed"></div></div>
+<div class="card"><h2>Your library card</h2><div id="feed"></div><button type="button" id="feedmore" hidden></button></div>
 </section>
 
 <section id="books" hidden>
@@ -81,7 +81,7 @@
 </section>
 </main>
 </div>
-<dialog id="dlg"></dialog><div id="tip" hidden></div><dialog id="story"></dialog>
+<dialog id="dlg"></dialog><dialog id="sdlg"></dialog><div id="tip" hidden></div><dialog id="story"></dialog>
 <script src="js/utils.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/components.js"></script>
@@ -90,6 +90,7 @@
 <script src="js/recap.js"></script>
 <script src="js/goals.js"></script>
 <script src="js/sessions.js"></script>
+<script src="js/edit-session.js"></script>
 <script src="js/goodreads.js"></script>
 <script src="js/settings.js"></script>
 <script src="js/book-card.js"></script>

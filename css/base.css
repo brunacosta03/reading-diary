@@ -71,3 +71,5 @@ dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);co
 @media(max-width:820px){.app{display:block}aside{position:static;height:auto;padding:14px 16px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}nav{flex-direction:row;overflow-x:auto}.side{margin:0;flex-direction:row;flex-wrap:wrap}main{padding:16px 16px 60px}.hero{display:block}}
 @media(max-width:640px){.tiles,.form{grid-template-columns:1fr 1fr}.two,.hl{grid-template-columns:1fr}.now .cover{width:76px}.big .n{font-size:56px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.row>.acts{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+#feedmore{margin-top:10px}
