@@ -48,3 +48,18 @@ main .card:not(.big):not(.ser)>h2{background:none!important;color:var(--ink)!imp
 .cta button+button{background:var(--card);color:var(--ink);border:2px solid var(--brass)}
 #tiles,#btiles,#sertiles,#stiles{display:none!important}
 .up{color:var(--vio)}.down{color:var(--acc)}.cols i{background:var(--blue)}.cols .on i{background:var(--brass)}
+/* a highlight colour for each theme, used where something should jump out */
+:root{--pop:#c98a12}
+:root[data-pal="academia"]{--pop:#e0b04a}:root[data-pal="romance"]{--pop:#f2a93b}:root[data-pal="fantasy"]{--pop:#2fc4b2}
+.cal .c-best{fill:var(--acc)}.cal .c-fin{fill:var(--pop)}.cal .c-read{fill:var(--h2)}
+.legend i.c-fin{background:var(--pop)}
+.calstats>div:nth-child(3){border-left-color:var(--pop)}.calstats>div:nth-child(3) .n{color:var(--pop)}
+.calstats .n,#pace .pacetop .n,.bigs b,.record b,.medal b,.facts dd,.stats b,#goalfacts dd{color:var(--acc)}
+.phero dd{color:color-mix(in srgb,var(--pop) 55%,#fff)}
+main .card:not(.big):not(.ser){border-top:4px solid var(--acc)}
+main .card:not(.ser)>h2::after,main .card:not(.ser)>.head::after{width:84px;height:4px;background:linear-gradient(90deg,var(--acc),var(--pop))!important}
+.bigs>div:nth-child(odd){background:color-mix(in srgb,var(--acc) 15%,var(--card))}.bigs>div:nth-child(even){background:color-mix(in srgb,var(--pop) 18%,var(--card))}
+.record{border-color:var(--pop);background:color-mix(in srgb,var(--pop) 16%,var(--card))}
+.cols .on i{background:var(--pop)}.week i.now2{box-shadow:0 0 0 3px var(--pop)}
+#fab{box-shadow:0 0 0 3px var(--pop),0 12px 26px -8px rgb(0 0 0/.5)}
+.cols i{background:var(--acc);opacity:.85}
