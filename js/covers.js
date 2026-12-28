@@ -1,32 +1,47 @@
-// Finds book covers on Open Library.
-// Covers are requested by cover ID, which is not rate limited (ISBN URLs are).
-// Searches run one per second and the result is remembered in this browser.
-const coverIds=ls.get("covers")||{},coverQueue=[],coverSeen=new Set();
-let coverBusy=false;
-const coverImg=id=>`<img loading="lazy" alt="" src="https://covers.openlibrary.org/b/id/${Number(id)}-M.jpg" onerror="this.remove()">`;
+// Finds book covers: Open Library by ISBN, then Apple Books by title and author.
+// Each source is asked slowly to stay inside its limits; results are remembered in this browser.
+const coverUrls=ls.get("covers2")||{},coverSeen=new Set();
+const coverImg=u=>`<img loading="lazy" alt="" src="${esc(u)}" onerror="this.remove()">`;
+const plain=t=>String(t).toLowerCase().normalize("NFD").replace(/\(.*?\)|:.*$/g,"").replace(/[^a-z0-9]/g,"");
+function saveCover(b,url){
+  coverUrls[b.id]=url;ls.set("covers2",coverUrls);
+  if(url)document.querySelectorAll("[data-cover]").forEach(el=>{if(el.dataset.cover===b.id&&!el.querySelector("img"))el.insertAdjacentHTML("beforeend",coverImg(url))});
+}
+// one request at a time per source, this year's books first
+function queue(pause,job){
+  const list=[];let busy=false;
+  const next=async()=>{
+    const year=String(new Date().getFullYear()),i=list.findIndex(q=>(q.dateRead||"").startsWith(year));
+    const b=list.splice(Math.max(0,i),1)[0];
+    if(!b){busy=false;return}
+    busy=true;
+    try{await job(b)}catch{/* offline or over the limit: try again on the next visit */}
+    setTimeout(next,pause);
+  };
+  return b=>{list.push(b);if(!busy)next()};
+}
+const fromApple=queue(3200,async b=>{
+  const title=b.title.replace(/\s*\(.*\)\s*$/,"");
+  const res=await fetch("https://itunes.apple.com/search?media=ebook&limit=10&term="+encodeURIComponent(title+" "+b.author));
+  if(!res.ok)throw new Error(res.status);
+  const want=plain(title),last=plain(String(b.author).trim().split(/\s+/).pop());
+  // only accept a result whose title and author both match
+  const hit=(await res.json()).results.find(r=>{const got=plain(r.trackName);return got&&(got.startsWith(want)||want.startsWith(got))&&plain(r.artistName).includes(last)});
+  saveCover(b,hit?hit.artworkUrl100.replace("100x100bb","300x450bb"):0);
+});
+const fromOpenLibrary=queue(3200,b=>new Promise(done=>{
+  const url=`https://covers.openlibrary.org/b/isbn/${b.isbn}-M.jpg?default=false`,img=new Image();
+  img.onload=()=>{saveCover(b,url);done()};
+  img.onerror=()=>{fromApple(b);done()};
+  img.src=url;
+}));
 function coverFor(b){
   if(window.claude)return "";
-  if(coverIds[b.id])return coverImg(coverIds[b.id]);
-  if(coverIds[b.id]===undefined&&!coverSeen.has(b.id)){coverSeen.add(b.id);coverQueue.push(b);if(!coverBusy)nextCover()}
+  if(coverUrls[b.id])return coverImg(coverUrls[b.id]);
+  if(coverUrls[b.id]===undefined&&!coverSeen.has(b.id)){
+    coverSeen.add(b.id);
+    // wait until the page has drawn so this year's books can go first
+    setTimeout(()=>(/^[0-9X]{10,13}$/.test(b.isbn||"")?fromOpenLibrary:fromApple)(b),0);
+  }
   return "";
-}
-async function findCover(params){
-  const res=await fetch("https://openlibrary.org/search.json?limit=5&fields=cover_i&"+new URLSearchParams(params));
-  if(!res.ok)throw new Error(res.status);
-  return (await res.json()).docs.find(d=>d.cover_i)?.cover_i||0;
-}
-async function nextCover(){
-  // this year's shelf first, then everything else
-  const year=String(new Date().getFullYear()),i=coverQueue.findIndex(q=>(q.dateRead||"").startsWith(year));
-  const b=coverQueue.splice(Math.max(0,i),1)[0];
-  if(!b){coverBusy=false;return}
-  coverBusy=true;
-  const pause=()=>new Promise(r=>setTimeout(r,1100));
-  try{
-    let id=/^[0-9X]{10,13}$/.test(b.isbn||"")?await findCover({q:"isbn:"+b.isbn}):0;
-    if(!id){await pause();id=await findCover({title:b.title.replace(/\s*\(.*\)\s*$/,""),author:b.author})}
-    coverIds[b.id]=id;ls.set("covers",coverIds);
-    if(id)document.querySelectorAll("[data-cover]").forEach(el=>{if(el.dataset.cover===b.id&&!el.querySelector("img"))el.insertAdjacentHTML("beforeend",coverImg(id))});
-  }catch{/* offline or busy: try again on the next visit */}
-  await pause();nextCover();
 }
