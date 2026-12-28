@@ -39,5 +39,6 @@ function render(){
  recap(S,B);
  flair(S,B);
  strava();
+ studio();
  if(openId&&$("dlg").open)drawBook();
 }
