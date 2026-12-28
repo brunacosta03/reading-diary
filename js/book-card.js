@@ -28,7 +28,7 @@ document.addEventListener("change",e=>{const d=e.target.dataset||{},v=e.target.v
 // tap the stars to rate, in quarter steps
 document.addEventListener("click",e=>{const s=e.target.closest(".rate .sr");if(!s)return;const r=s.getBoundingClientRect();patch({rating:rat(Math.max(1,Math.ceil((e.clientX-r.left)/r.width*20))/4)})});
 // live preview while dragging, saved on release
-document.addEventListener("input",e=>{if(!("rate" in (e.target.dataset||{})))return;const box=e.target.parentElement;box.querySelector(".sr").style.setProperty("--r",e.target.value);box.querySelector("b").textContent=+e.target.value||"Not rated"});
+document.addEventListener("input",e=>{if(!("rate" in (e.target.dataset||{})))return;const box=e.target.parentElement;box.querySelector(".sr").outerHTML=stars(e.target.value);box.querySelector("b").textContent=+e.target.value||"Not rated"});
 document.addEventListener("change",e=>{if("rate" in (e.target.dataset||{}))patch({rating:rat(e.target.value)});
  if("pages" in (e.target.dataset||{}))patch({pages:num(e.target.value)});
  if("current" in (e.target.dataset||{})){const b=books[openId],v=num(e.target.value);patch({current:b.pages?Math.min(v,b.pages):v})}

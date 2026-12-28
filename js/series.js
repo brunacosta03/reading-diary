@@ -29,7 +29,7 @@ function seriesDetails(s){
 }
 const monthYear=d=>d?new Date(d.slice(0,7)+"-15").toLocaleDateString("en-GB",{month:"short",year:"numeric"}):"";
 function seriesCard(s){
-  const vols=[...s.L.map(b=>({no:b.no,html:`<button class="v ${b.shelf}" data-open="${esc(b.id)}" data-tip="${esc(shortTitle(b.title))}" aria-label="${esc(b.title)}">${spine({...b,title:shortTitle(b.title)},true)}<small>${esc(b.label)}${rat(b.rating)?stars(b.rating):""}</small></button>`})),
+  const vols=[...s.L.map(b=>({no:b.no,html:`<button class="v ${b.shelf}" data-open="${esc(b.id)}" data-tip="${esc(shortTitle(b.title))}" aria-label="${esc(b.title)}">${spine({...b,title:shortTitle(b.title)},true)}<small>${esc(b.label)}${rat(b.rating)?stars(b.rating)+`<b>${rat(b.rating)}</b>`:""}</small></button>`})),
     ...s.gaps.map(n=>({no:n,html:`<span class="v gap" data-tip="Volume ${n} is not in your library"><span class="cover"><b>?</b></span><small>${n}</small></span>`}))].sort((a,b)=>a.no-b.no).map(c=>c.html).join("");
   const badge={done:"Complete",reading:"Reading now",started:"In progress",waiting:"On the pile"}[s.state];
   const next=s.now?"Now reading "+shortTitle(s.now.title):s.next?"Up next: "+shortTitle(s.next.title):"";
