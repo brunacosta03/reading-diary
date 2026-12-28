@@ -51,7 +51,8 @@
 <label class="wide">Title<input id="atitle" required></label><label>Author<input id="aauthor"></label><label>Pages<input id="apages" type="number" min="1"></label>
 <button class="p full">Add book</button></form></div>
 <div class="card"><h2>Bookshelf</h2><div class="form"><label class="wide">Search<input id="q" placeholder="title or author"></label>
-<label class="wide">Shelf<select id="shelf"><option value="">All</option><option value="currently-reading">Reading</option><option value="to-read">To read</option><option value="read">Read</option></select></label></div><div id="list" class="shelfgrid"></div></div>
+<label>Shelf<select id="shelf"><option value="">All</option><option value="currently-reading">Reading</option><option value="to-read">To read</option><option value="read">Read</option></select></label>
+<label>Tag<select id="tagfilter"><option value="">Any tag</option></select></label></div><div id="list" class="shelfgrid"></div></div>
 </section>
 
 <section id="stats" hidden>
@@ -85,6 +86,7 @@
 <script src="js/utils.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/components.js"></script>
+<script src="js/tags.js"></script>
 <script src="js/covers.js"></script>
 <script src="js/render.js"></script>
 <script src="js/recap.js"></script>

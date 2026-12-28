@@ -3,6 +3,7 @@ function drawBook(){const b=books[openId];if(!b){$("dlg").close();return}
  const S=Object.values(sessions).filter(s=>s.book==openId).sort((a,b)=>b.date.localeCompare(a.date));
  $("dlg").innerHTML=`<div class="now">${spine(b,1)}<div><h3>${esc(b.title)}</h3><div class="s">${esc(b.author)}</div><div class="rate">${stars(b.rating)} <b>${b.rating?rat(b.rating):"Not rated"}</b><input type="range" data-rate min="0" max="5" step="0.25" value="${rat(b.rating)}" aria-label="Your rating, in quarter stars"></div></div></div>
  <div class="form" style="margin-top:16px"><label class="wide">Shelf<select data-move="${esc(b.id)}">${[["currently-reading","Reading"],["to-read","To read"],["read","Read"]].map(o=>`<option value="${o[0]}"${o[0]==b.shelf?" selected":""}>${o[1]}</option>`).join("")}</select></label><label class="wide">Total pages<input data-pages type="number" min="1" value="${num(b.pages)||""}"></label>${b.shelf=="currently-reading"?`<label class="wide">Current page<input data-current type="number" min="0" value="${num(b.current)||""}"></label>`:""}</div>
+ ${tagPicker(b)}
  <p class="s">${S.length} ${S.length==1?"session":"sessions"}, ${fmt(S.reduce((a,s)=>a+s.pages,0))} pages, ${fmt(S.reduce((a,s)=>a+(s.minutes||0),0))} minutes logged</p>
  <label style="margin-top:8px">Read it again? Add the month<input type="month" data-reread></label>
  <div class="quick">${(b.rereads||[]).map((w,i)=>`<button data-unread="${i}">Reread ${esc(w)} ✕</button>`).join("")}</div>

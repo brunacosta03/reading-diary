@@ -26,3 +26,4 @@ $("add").onsubmit=async e=>{e.preventDefault();if(!can("imsg"))return;const id="
  try{await store.put("books",id,{id,title:$("atitle").value.trim()||"Untitled",author:$("aauthor").value.trim(),pages:num($("apages").value),shelf:"currently-reading",current:0,rating:0,dateRead:""});e.target.reset();$("imsg").textContent="Book added.";render()}catch(x){oops("imsg",x)}};
 $("syear").onchange=$("ryear").onchange=e=>{e.target.blur();render()};
 $("q").oninput=$("shelf").onchange=render;
+$("tagfilter").onchange=e=>{e.target.blur();render()};
