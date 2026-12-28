@@ -14,6 +14,8 @@ function render(){
  $("daily").innerHTML=bars(last,goal,"Pages per day");
  drawCalendar();
  drawPace();
+ drawSeries();
+ drawYears();
  S.sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
  $("ring").innerHTML=`<div class="ringrow">${ring(today/goal,"Daily goal progress")}<div><div class="n">${today}</div><div class="s">of ${goal} pages today${today>=goal?". Goal reached":""}</div></div></div><div class="week">${[0,1,2,3,4,5,6].map(k=>{const v=k<=dow&&act.has(iso(ago(dow-k)));return `<span><i class="${v?"on":""} ${k==dow?"now2":""}"></i>${"SMTWTFS"[k]}</span>`}).join("")}</div>`;
  const reading=B.filter(b=>b.shelf=="currently-reading"),lastAt=b=>Math.max(0,...S.filter(s=>s.book==b.id).map(s=>s.at));reading.sort((a,b)=>lastAt(b)-lastAt(a));const cur=reading[0];

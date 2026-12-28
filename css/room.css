@@ -78,3 +78,11 @@ svg.cal{width:100%}
 .pacetop,.prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.pacetop>div{border-left:6px solid var(--blue);padding-left:10px}
 .trend{font-weight:600;color:var(--acc);margin:12px 0 4px}#pace h3{font:italic 600 18px "Fraunces",serif;margin:16px 0 8px}
 .pr{border:1px dashed var(--vio);border-radius:6px;padding:10px 12px}.pr b{font:600 24px "Fraunces",serif}
+/* series and year against year */
+.serlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}.serlist .card{margin:0}
+.ser h3{font:italic 600 20px "Fraunces",serif}.vols{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 8px}
+.vol{min-width:34px;height:44px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;border-radius:3px 6px 6px 3px;border:2px solid var(--line);font:600 13px "Fraunces",serif}
+.vol.read{background:var(--acc);border-color:var(--acc);color:var(--on)}.vol.currently-reading{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.vol.gap{border-style:dashed;color:var(--mute);opacity:.7}
+.mid{text-align:center}
+.fold summary{cursor:pointer;font:italic 600 20px "Fraunces",serif}.fold[open] summary{margin-bottom:12px}
