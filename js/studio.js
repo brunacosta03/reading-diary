@@ -127,28 +127,7 @@ function statExtras(){
   slot("stat-more","beforebegin",$("yoy").closest(".card")).innerHTML=years.length?card("Every month you have read",heat)+card("Year by year",perYear)+card("How long your books are",lengths)+card("All time records",`<div class="hl">${recs}</div>`):"";
 }
 
-/* recaps: a poster to save and share */
-function poster(year,kind){
-  const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d"),css=getComputedStyle(document.documentElement),col=n=>css.getPropertyValue("--c"+n).trim()||"#8c2f39";
-  const text=(t,px,py,size,color="#2a2119",font="Fraunces, serif",weight=600,align="left",maxW=920)=>{x.fillStyle=color;x.font=`${weight} ${size}px ${font}`;x.textAlign=align;let s=String(t);while(x.measureText(s).width>maxW&&s.length>4)s=s.slice(0,-2)+"…";x.fillText(s,px,py)};
-  const box=(px,py,w,h,color)=>{x.fillStyle=color;x.beginPath();x.roundRect(px,py,w,h,18);x.fill()};
-  x.fillStyle="#f6efdf";x.fillRect(0,0,1080,1350);box(0,0,1080,420,col(1));
-  const sess=kind=="sessions",done=reads(year),S=allS().filter(s=>s.date.startsWith(year)),
-    pages=sess?S.reduce((a,s)=>a+s.pages,0):Math.max(0,done.reduce((a,r)=>a+num(r.pages),0)+pagesFix(year));
-  text(sess?`My ${year} in reading sessions`:`My ${year} in books`,80,110,48,"#fff8ea");
-  text(fmt(sess?pages:total(year)),80,300,190,"#fff8ea");text(sess?"pages logged":"books finished",80,370,40,"#f0d9a8","Figtree, sans-serif",400);
-  const rated=done.map(r=>rat(r.rating)).filter(Boolean),mins=S.reduce((a,s)=>a+num(s.minutes),0);
-  (sess?[[S.length,"sessions"],[new Set(S.map(s=>s.date)).size,"days read"],[mins?clock(mins):"0","time read"]]:[[fmt(pages),"pages"],[stars1(mean(rated))||"0","average stars"],[rated.filter(v=>v==5).length,"five stars"]])
-    .forEach(([v,l],i)=>{const px=80+i*313;box(px,460,294,170,col(i+2));text(v,px+147,550,62,"#fff8ea",undefined,600,"center",270);text(l,px+147,600,28,"#fff8ea","Figtree, sans-serif",400,"center")});
-  const M=[...Array(12)].map((_,m)=>{const k=year+"-"+String(m+1).padStart(2,"0");return sess?S.filter(s=>s.date.startsWith(k)).reduce((a,s)=>a+s.pages,0):done.filter(r=>r.when.startsWith(k)).length}),max=Math.max(1,...M);
-  text(sess?"Pages each month":"Books each month",80,710,36);
-  M.forEach((v,m)=>{const px=80+m*78,h=Math.max(6,v/max*190);box(px,940-h,58,h,v==max?col(1):col(3));if(v)text(fmt(v),px+29,928-h,22,"#2a2119","Figtree, sans-serif",600,"center",76);text(monthName(m)[0],px+29,976,24,"#6f6252","Figtree, sans-serif",400,"center")});
-  const by={};(sess?S:done).forEach(e=>{const id=sess?e.book:e.id;by[id]=(by[id]||0)+(sess?e.pages:rat(e.rating))});
-  const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).filter(([id])=>books[id]).slice(0,5);
-  text(sess?"Where the pages went":"Best rated",80,1045,36);
-  top.forEach(([id,v],i)=>{const b=books[id],py=1100+i*48;box(80,py-26,14,32,col(i%5+1));text(shortTitle(b.title),112,py,30,"#2a2119",undefined,600,"left",700);text(sess?fmt(v)+" pages":rat(b.rating)+" ★",1000,py,28,"#6f6252","Figtree, sans-serif",400,"right",200)});
-  const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=`reading-${sess?"sessions":"books"}-${year}.png`;a.click();
-}
+/* recaps: the poster lives in poster.js */
 function recapExtras(){
   for(const [sec,id,kind] of [["recap","ryear","books"],["srecap","syear","sessions"]])if(!$("post-"+kind))$(sec).querySelector(".big").insertAdjacentHTML("afterend",`<button type="button" class="poster" id="post-${kind}" data-poster="${kind}" data-year="${id}">⬇ Save this year as an image</button>`);
   const y=$("syear").value,day={};allS().filter(s=>s.date.startsWith(y)).forEach(s=>day[s.date]=(day[s.date]||0)+s.pages);
