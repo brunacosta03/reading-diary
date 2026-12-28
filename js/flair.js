@@ -31,6 +31,9 @@ function flairToday(S,B){
   $("pilecount").textContent=pile.length?`${pile.length} waiting`:"";
 }
 function flairGoals(S,done){
+  const sel=$("apbook"),keep=sel.value,rank={"currently-reading":0,read:1,"to-read":2};
+  if(document.activeElement!=sel){sel.innerHTML=Object.values(books).sort((a,b)=>rank[a.shelf]-rank[b.shelf]||(b.dateRead||"").localeCompare(a.dateRead||"")).map(b=>`<option value="${esc(b.id)}">${b.shelf=="currently-reading"?"Reading: ":""}${esc(b.title)}</option>`).join("");if(books[keep])sel.value=keep}
+  if(!$("apdate").value)$("apdate").value=iso(ago(1));
   $("wall").innerHTML=ledge(done.slice(0,18),"Your finished books of the year will line up here.");
   $("wallcount").textContent=done.length?`latest ${Math.min(18,done.length)} of ${done.length}`:"";
   const day={};S.forEach(s=>day[s.date]=(day[s.date]||0)+s.pages);

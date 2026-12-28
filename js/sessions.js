@@ -28,3 +28,14 @@ $("add").onsubmit=async e=>{e.preventDefault();if(!can("imsg"))return;const id="
 $("syear").onchange=$("ryear").onchange=e=>{e.target.blur();render()};
 $("q").oninput=$("shelf").onchange=render;
 $("tagfilter").onchange=e=>{e.target.blur();render()};
+// pages you forgot to log, straight from the goals card
+$("apform").onsubmit=async e=>{e.preventDefault();if(!can("apmsg"))return;
+ const b=books[$("apbook").value],date=$("apdate").value,n=num($("appages").value),move=$("apmove").checked;
+ if(!b||!n||!date){$("apmsg").textContent="Choose a day, a book and the pages you read.";return}
+ if(date>iso(new Date())){$("apmsg").textContent="That day has not happened yet.";return}
+ const from=move&&b.shelf!="read"?num(b.current):0,to=b.pages?Math.min(b.pages,from+n):from+n;
+ if(to<=from){$("apmsg").textContent=`This book is already at its last page. Untick the bookmark box to add the pages.`;return}
+ try{await store.put("sessions",uid(),{book:b.id,title:b.title,date,from,to,pages:to-from,minutes:0,note:"",at:Date.now()});
+  if(move&&b.shelf!="read"){const done=b.pages&&to>=b.pages;await store.put("books",b.id,{...b,current:to,shelf:done?"read":"currently-reading",dateRead:done?date:b.dateRead||""})}
+  $("appages").value="";render();$("apmsg").textContent=`Added ${to-from} pages to ${new Date(date+"T12:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"})}.`}
+ catch(x){oops("apmsg",x)}};
