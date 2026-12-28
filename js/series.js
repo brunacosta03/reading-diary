@@ -12,15 +12,47 @@ function allSeries(){
     return {name,L,read,now,next,gaps,state};
   });
 }
-function drawSeries(){
-  const all=allSeries(),order={reading:0,started:1,waiting:2,done:3};
-  all.sort((a,b)=>order[a.state]-order[b.state]||b.L.length-a.L.length||a.name.localeCompare(b.name));
-  $("sertiles").innerHTML=tile(all.length,"series in your library")+tile(all.filter(s=>s.state=="reading"||s.state=="started").length,"in progress")+tile(all.filter(s=>s.state=="done").length,"all read")+tile(all.filter(s=>s.state=="waiting").length,"not started");
-  const short=t=>t.replace(/\s*\([^()]*\)\s*$/,"");
-  $("serlist").innerHTML=all.map(s=>{
-    const chips=[...s.L.map(b=>({no:b.no,html:`<button class="vol ${b.shelf}" data-open="${esc(b.id)}" data-tip="${esc(short(b.title))}" aria-label="${esc(b.title)}">${esc(b.label)}</button>`})),
-      ...s.gaps.map(n=>({no:n,html:`<span class="vol gap" data-tip="Volume ${n} is not in your library">${n}</span>`}))].sort((a,b)=>a.no-b.no).map(c=>c.html).join("");
-    const line=s.now?"Reading "+short(s.now.title):s.next?"Up next: "+short(s.next.title):s.state=="done"?"All read":"";
-    return `<div class="card ser"><h3>${esc(s.name)}</h3><div class="s">${s.read} of ${s.L.length} in your library read</div><div class="bar"><i style="width:${s.read/s.L.length*100}%"></i></div><div class="vols">${chips}</div><div class="s">${esc(line)}</div></div>`;
-  }).join("")||'<div class="card"><p class="s">Books with a series in the title, like "(Throne of Glass, #1)", show up here.</p></div>';
+// each series keeps its own colour, picked from its name
+const SERIES_COLOURS=["#8c2f39","#2f5d4a","#2d4a6b","#7a4a12","#5b3a68","#1f5c66","#8a3b1f","#43427a","#7d2a5a","#4d5a23"];
+const seriesColour=n=>SERIES_COLOURS[[...n].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)%SERIES_COLOURS.length];
+const shortTitle=t=>t.replace(/\s*\([^()]*\)\s*$/,"");
+let serFilter="all",serSort="size";
+function seriesDetails(s){
+  const read=s.L.filter(b=>b.shelf=="read"),rated=s.L.filter(b=>rat(b.rating)),
+    pages=read.reduce((n,b)=>n+num(b.pages)*(1+(b.rereads||[]).length),0),
+    dates=s.L.flatMap(b=>[b.shelf=="read"?b.dateRead:"",...(b.rereads||[])]).filter(Boolean).map(String).sort(),
+    avg=rated.length?rated.reduce((n,b)=>n+rat(b.rating),0)/rated.length:0,
+    best=rated.length>1?[...rated].sort((a,b)=>rat(b.rating)-rat(a.rating))[0]:null,
+    rereads=s.L.reduce((n,b)=>n+(b.rereads||[]).length,0);
+  const authors={};s.L.forEach(b=>authors[b.author]=(authors[b.author]||0)+1);
+  return {...s,pages,avg,best,rereads,first:dates[0]||"",last:dates[dates.length-1]||"",author:Object.keys(authors).sort((a,b)=>authors[b]-authors[a])[0]||""};
 }
+const monthYear=d=>d?new Date(d.slice(0,7)+"-15").toLocaleDateString("en-GB",{month:"short",year:"numeric"}):"";
+function seriesCard(s){
+  const vols=[...s.L.map(b=>({no:b.no,html:`<button class="v ${b.shelf}" data-open="${esc(b.id)}" data-tip="${esc(shortTitle(b.title))}" aria-label="${esc(b.title)}">${spine({...b,title:shortTitle(b.title)},true)}<small>${esc(b.label)}${rat(b.rating)?` <em>★ ${rat(b.rating)}</em>`:""}</small></button>`})),
+    ...s.gaps.map(n=>({no:n,html:`<span class="v gap" data-tip="Volume ${n} is not in your library"><span class="cover"><b>?</b></span><small>${n}</small></span>`}))].sort((a,b)=>a.no-b.no).map(c=>c.html).join("");
+  const badge={done:"Complete",reading:"Reading now",started:"In progress",waiting:"On the pile"}[s.state];
+  const next=s.now?"Now reading "+shortTitle(s.now.title):s.next?"Up next: "+shortTitle(s.next.title):"";
+  const facts=[[s.pages?fmt(s.pages):"","pages read"],[s.avg?"★ "+s.avg.toFixed(2).replace(/\.?0+$/,""):"","average rating"],
+    [monthYear(s.first),"started"],[s.state=="done"?monthYear(s.last):"","finished"],[s.rereads||"","rereads"]]
+    .filter(f=>f[0]).map(([v,l])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join("");
+  return `<article class="card ser ${s.state}" style="--sc:${seriesColour(s.name)}">
+    <header><div><h3>${esc(s.name)}</h3><p>${esc(s.author)}</p></div><span class="seal">${badge}</span></header>
+    <div class="vols">${vols}</div>
+    <div class="prog"><div class="bar"><i style="width:${s.read/s.L.length*100}%"></i></div><span>${s.read} of ${s.L.length} read</span></div>
+    ${facts?`<dl>${facts}</dl>`:""}
+    ${s.best?`<p class="fav">Your favourite: <b>${esc(shortTitle(s.best.title))}</b></p>`:""}
+    ${next?`<p class="next">${esc(next)}</p>`:""}
+  </article>`;
+}
+function drawSeries(){
+  const all=allSeries().map(seriesDetails),progress=s=>s.state=="reading"||s.state=="started";
+  $("sertiles").innerHTML=tile(all.length,"series in your library")+tile(all.filter(progress).length,"in progress")+tile(all.filter(s=>s.state=="done").length,"all read")+tile(fmt(all.reduce((n,s)=>n+s.pages,0)),"pages read in series");
+  const keep={all:()=>true,progress,done:s=>s.state=="done",waiting:s=>s.state=="waiting"},
+    by={size:(a,b)=>b.L.length-a.L.length,rating:(a,b)=>b.avg-a.avg,recent:(a,b)=>b.last.localeCompare(a.last),name:()=>0};
+  const list=all.filter(keep[serFilter]).sort((a,b)=>by[serSort](a,b)||a.name.localeCompare(b.name));
+  document.querySelectorAll("[data-serf]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.serf==serFilter));
+  $("serlist").innerHTML=list.map(seriesCard).join("")||`<div class="card"><p class="s">${all.length?"No series here yet.":'Books with a series in the title, like "(Throne of Glass, #1)", show up here.'}</p></div>`;
+}
+document.addEventListener("click",e=>{const f=e.target.closest?.("[data-serf]");if(f){serFilter=f.dataset.serf;drawSeries()}});
+document.addEventListener("change",e=>{if(e.target.id=="sersort"){serSort=e.target.value;drawSeries()}});
