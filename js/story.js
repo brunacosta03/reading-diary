@@ -49,7 +49,7 @@ async function saveLast(){
   x.textAlign="center";x.shadowColor="rgba(0,0,0,.75)";x.shadowBlur=22;x.fillStyle="#fdf6e8";
   x.font="italic 600 62px Fraunces, serif";x.fillText($("story").querySelector(".final h3").textContent,W/2,170,940);
   finale.rows.forEach(([l,v],i)=>{const py=300+i*218;x.font="600 34px Figtree, sans-serif";x.fillText(l,W/2,py);x.font="600 118px Fraunces, serif";x.fillText(v,W/2,py+120,940)});
-  x.translate(W/2-170,1620);x.scale(2.8,2.8);x.strokeStyle=css.getPropertyValue("--pop").trim()||"#f2a93b";x.lineWidth=7;x.lineCap=x.lineJoin="round";x.stroke(new Path2D(DOODLE));
+  x.translate(W/2-170,1620);x.scale(2.8,2.8);x.strokeStyle=css.getPropertyValue("--brass").trim()||"#d6a84b";x.lineWidth=7;x.lineCap=x.lineJoin="round";x.stroke(new Path2D(DOODLE));
   const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=`reading-wrap-${finale.y}.png`;a.click();
 }
 function slide(){const d=$("story"),s=at==slides.length-1?{...slides[at],...lastPage()}:slides[at];d.style.background=s.bg;d.innerHTML=`<div class="dots">${slides.map((_,i)=>`<i class="${i<=at?"on":""}"></i>`).join("")}</div><button class="x" data-x aria-label="Close">✕</button>${s.back}<div class="sl">${s.html}</div>`;
