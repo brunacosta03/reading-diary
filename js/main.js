@@ -9,3 +9,9 @@ $("pick").onclick=()=>{const L=Object.values(books).filter(b=>b.shelf=="to-read"
   if(!last&&d.open)setTimeout(spin,60+n*12)};d.showModal();spin()};
 const baseRender=render;render=function(){baseRender();roomExtras()};
 render();init();
+
+// pressing outside an open window closes it (a drag that starts inside does not count)
+const outside=e=>{const d=e.target;if(d.tagName!="DIALOG"||!d.open)return false;const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};
+let pressedOutside=null;
+document.addEventListener("pointerdown",e=>pressedOutside=outside(e)?e.target:null,true);
+document.addEventListener("click",e=>{if(pressedOutside&&e.target==pressedOutside&&outside(e)){e.stopPropagation();e.target.close()}pressedOutside=null},true);
