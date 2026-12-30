@@ -24,9 +24,9 @@ function playStory(){
   best[0]&&rat(best[0].rating)&&P("var(--c1)",`<h3>The ones you loved</h3>${fan(best.slice(0,5))}<p>${L.filter(r=>rat(r.rating)==5).length} five star reads this year.</p>`),
   P("var(--c2)",`<h3>You kept going back to</h3>${fan(once(fav).slice(0,5))}<h3 class="name">${esc(name)}</h3><p>${fav.length} ${fav.length==1?"read":"reads"}</p>`),
   again.length&&P("var(--c5)",`<h3>Some worlds deserve a second visit</h3>${plateNo(again.length,"rereads")}${fan(once(again).slice(0,5))}`),
-  P("var(--c3)",`<h3>Your loudest month</h3>${plateNo(monthName(bm),max+" books","wide")}<div class="months">${months.map((m,i)=>`<span class="${i==bm?"top":""}"><i style="height:${m.length/max*90}px"></i>${"JFMAMJJASOND"[i]}</span>`).join("")}</div>`),
+  P("var(--c3)",`<h3>Your loudest month</h3>${plateNo(monthName(bm),max+" books","wide")}<div class="months">${months.map((m,i)=>`<span class="${i==bm?"top":""}"><i style="height:${m.length/max*90}px"></i>${"JFMAMJJASOND"[i]}</span>`).join("")}</div>`)].filter(Boolean);
   finale={y,rows:[["Books read",total(y)],["Pages read",fmt(pages)],big&&["Longest book",fmt(big.pages)+" pgs"],small&&["Shortest book",fmt(small.pages)+" pgs"],
-    ["5 star ratings",L.filter(r=>rat(r.rating)==5).length],["Average rating",stars1(mean(L.map(r=>rat(r.rating)).filter(Boolean)))||"0"]].filter(Boolean),covers:once(best).slice(0,30)}].filter(Boolean);
+    ["5 star ratings",L.filter(r=>rat(r.rating)==5).length],["Average rating",stars1(mean(L.map(r=>rat(r.rating)).filter(Boolean)))||"0"]].filter(Boolean),covers:once(best).slice(0,30)};
  slides.push(P("#1c1216","",""));
  at=0;slide();$("story").showModal();$("story").tabIndex=-1;$("story").focus({preventScroll:true})}
 function lastPage(){
