@@ -24,7 +24,7 @@ function flairToday(S,B){
     const mine=S.filter(s=>s.book==cur.id),mins=mine.reduce((n,s)=>n+num(s.minutes),0),days=new Set(mine.map(s=>s.date)).size,
       recent=mine.filter(s=>s.date>=iso(ago(13))),perDay=recent.reduce((n,s)=>n+s.pages,0)/Math.max(1,new Set(recent.map(s=>s.date)).size),
       left=num(cur.pages)-num(cur.current),eta=perDay&&left>0?new Date(Date.now()+Math.ceil(left/perDay)*864e5):null,series=seriesOf(cur.title);
-    $("now").insertAdjacentHTML("beforeend",(series?`<p class="tag">${esc(series.name)}, book ${esc(series.label)}</p>`:"")+facts([[dayLabel(cur.started,false),"started"],[days||"","days with it"],[mins?clock(mins):"","time spent"],[eta?dayLabel(iso(eta),false):"","likely finish"]]));
+    $("now").insertAdjacentHTML("beforeend",(series?`<p class="tag">${esc(series.name)}, book ${esc(series.label)}</p>`:"")+facts([[cur.pages?Math.min(100,Math.round(num(cur.current)/cur.pages*100))+"%":"","completed"],[dayLabel(cur.started,false),"started"],[days||"","days with it"],[mins?clock(mins):"","time spent"],[eta?dayLabel(iso(eta),false):"","likely finish"]]));
   }
   const pile=B.filter(b=>b.shelf=="to-read");
   $("pile").innerHTML=ledge(pile.slice(0,10),"Nothing waiting. Add to-read books on Goodreads and import again.");
