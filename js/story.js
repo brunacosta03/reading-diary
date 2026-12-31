@@ -26,7 +26,7 @@ function playStory(){
   again.length&&P("var(--c5)",`<h3>Some worlds deserve a second visit</h3>${plateNo(again.length,"rereads")}${fan(once(again).slice(0,5))}`),
   P("var(--c3)",`<h3>Your loudest month</h3>${plateNo(monthName(bm),max+" books","wide")}<div class="months">${months.map((m,i)=>`<span class="${i==bm?"top":""}"><i style="height:${m.length/max*90}px"></i>${"JFMAMJJASOND"[i]}</span>`).join("")}</div>`)].filter(Boolean);
   finale={y,rows:[["Books read",total(y)],["Pages read",fmt(pages)],big&&["Longest book",fmt(big.pages)+" pgs"],small&&["Shortest book",fmt(small.pages)+" pgs"],
-    ["5 star ratings",L.filter(r=>rat(r.rating)==5).length],["Average rating",stars1(mean(L.map(r=>rat(r.rating)).filter(Boolean)))||"0"]].filter(Boolean),covers:once(best).slice(0,30)};
+    ["5 star ratings",L.filter(r=>rat(r.rating)==5).length],["Average rating",stars1(mean(L.map(r=>rat(r.rating)).filter(Boolean)))||"0"],["# Authors",Object.keys(au).filter(Boolean).length]].filter(Boolean),covers:once(best).slice(0,30)};
  slides.push(P("#1c1216","",""));
  at=0;slide();$("story").showModal();$("story").tabIndex=-1;$("story").focus({preventScroll:true})}
 function lastPage(){
@@ -48,8 +48,8 @@ async function saveLast(){
     x.globalAlpha=1;x.filter="none"}
   x.textAlign="center";x.shadowColor="rgba(0,0,0,.75)";x.shadowBlur=22;x.fillStyle="#fdf6e8";
   x.font="italic 600 62px Fraunces, serif";x.fillText($("story").querySelector(".final h3").textContent,W/2,170,940);
-  finale.rows.forEach(([l,v],i)=>{const py=300+i*218;x.font="600 34px Figtree, sans-serif";x.fillText(l,W/2,py);x.font="600 118px Fraunces, serif";x.fillText(v,W/2,py+120,940)});
-  x.translate(W/2-170,1620);x.scale(2.8,2.8);x.strokeStyle=css.getPropertyValue("--brass").trim()||"#d6a84b";x.lineWidth=7;x.lineCap=x.lineJoin="round";x.stroke(new Path2D(DOODLE));
+  finale.rows.forEach(([l,v],i)=>{const py=280+i*198;x.font="600 34px Figtree, sans-serif";x.fillText(l,W/2,py);x.font="600 108px Fraunces, serif";x.fillText(v,W/2,py+110,940)});
+  x.translate(W/2-170,1640);x.scale(2.8,2.8);x.strokeStyle=css.getPropertyValue("--brass").trim()||"#d6a84b";x.lineWidth=7;x.lineCap=x.lineJoin="round";x.stroke(new Path2D(DOODLE));
   const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=`reading-wrap-${finale.y}.png`;a.click();
 }
 function slide(){const d=$("story"),s=at==slides.length-1?{...slides[at],...lastPage()}:slides[at];d.style.background=s.bg;d.innerHTML=`<div class="dots">${slides.map((_,i)=>`<i class="${i<=at?"on":""}"></i>`).join("")}</div><button class="x" data-x aria-label="Close">✕</button>${s.back}<div class="sl">${s.html}</div>`;
