@@ -5,7 +5,7 @@ const total=y=>readIn(y)+num(challenge[y]?.extra);
 function challengeCard(y){
  const g=num(challenge[y]?.target),n=total(y),now=new Date(),cur=String(now.getFullYear());
  const badge=`<div class="badge">${g&&n>=g?"<em>Completed</em>":""}<strong>${esc(y)}</strong>Reading<br>challenge</div>`;
- if(!g)return `<div class="ch">${badge}<div><h2>${esc(y)} reading challenge</h2><p>${n} books read. Set a goal under Year in books to track it.</p><button data-challenge>Set a goal</button></div></div>`;
+ if(!g)return `<div class="ch">${badge}<div><h2>${esc(y)} reading challenge</h2><p>${n} books read. How many do you want to read in ${esc(y)}?</p><form class="yeargoal" data-yeargoal="${esc(y)}"><input type="number" min="1" inputmode="numeric" required placeholder="e.g. 100" aria-label="Books goal for ${esc(y)}"><button class="p">Set goal</button></form></div></div>`;
  const doy=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/864e5),days=new Date(now.getFullYear(),1,29).getMonth()==1?366:365;
  const d=n-Math.floor(g*doy/days),pace=y!=cur?"":d>0?`${d} ${d==1?"book":"books"} ahead of schedule`:d<0?`${-d} ${d==-1?"book":"books"} behind schedule`:"Right on schedule";
  return `<div class="ch">${badge}<div><h2>${esc(y)} reading challenge</h2><div>${n>=g?"Congrats! ":""}You have read <b>${n}</b> books of your goal of <b>${g}</b>.</div><div class="bar"><i style="width:${Math.min(100,n/g*100)}%"></i></div><div class="mid s">${Math.round(n/g*100)}%</div><div class="mid">${pace}</div><button class="full" data-challenge style="width:100%;margin-top:10px">View challenge</button></div></div>`}
@@ -47,3 +47,5 @@ document.addEventListener("change",async e=>{const k=e.target.dataset?.goal;if(!
 const saveChallenge=async()=>{if(!ready)return;const y=$("ryear").value,v=$("ccount").value;
  challenge={...challenge,[y]:{target:num($("cgoal").value),extra:v===""?0:Math.max(0,num(v)-readIn(y))}};try{await store.settings()}catch(x){oops("msg",x)}document.activeElement.blur();render()};
 $("cgoal").onchange=$("ccount").onchange=saveChallenge;
+document.addEventListener("submit",async e=>{const y=e.target.dataset?.yeargoal;if(!y)return;e.preventDefault();if(!ready)return;const v=num(e.target.querySelector("input").value);if(v<1)return;
+ challenge={...challenge,[y]:{...challenge[y],target:v}};document.activeElement.blur();try{await store.settings()}catch(x){oops("msg",x)}render()});

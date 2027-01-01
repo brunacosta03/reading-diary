@@ -75,3 +75,4 @@ main .card:not(.ser)>h2::after,main .card:not(.ser)>.head::after{width:84px;heig
 #story .keeps label,#story .keeps button{cursor:pointer;border:1px solid rgb(255 255 255/.45);background:rgb(0 0 0/.45);color:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600}
 #story .keeps input{position:absolute;opacity:0;width:1px;height:1px}
 #story .wall:has(~ .sl .final){opacity:.24}
+.yeargoal{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.yeargoal input{width:120px}
